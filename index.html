@@ -1,0 +1,1537 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Աշխարհը մեր տեսանկյունից</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Noto Serif Armenian & Noto Sans Armenian -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --paper-bg: #FAF7F0;
+      --desk-bg: #E6E0D4;
+      --ink-color: #1F1D1A;
+      --muted-ink: #5C554B;
+      --accent-color: #8C6239;
+      --border-soft: #DCD3C1;
+      --card-tint: #EFE9DC;
+      --hover-tint: rgba(242, 236, 224, 0.85);
+      --link-color: #1D4ED8;
+      --link-hover: #1E3A8A;
+      --page-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 12px 32px rgba(42, 34, 24, 0.14), inset 0 0 60px rgba(226, 216, 198, 0.35);
+      --book-font: 'Noto Serif Armenian', Georgia, serif;
+    }
+
+    /* Թեմա 2. Աշխարհագրական ատլաս */
+    [data-theme="atlas"] {
+      --paper-bg: #F4F7FA;
+      --desk-bg: #DCE4EC;
+      --ink-color: #132235;
+      --muted-ink: #4A607A;
+      --accent-color: #1E4E79;
+      --border-soft: #C5D3E0;
+      --card-tint: #E4ECF3;
+      --hover-tint: rgba(224, 234, 244, 0.85);
+      --link-color: #0F52BA;
+      --link-hover: #0A367A;
+      --page-shadow: 0 1px 3px rgba(15,35,60,0.08), 0 14px 34px rgba(20, 45, 75, 0.14), inset 0 0 50px rgba(200, 216, 232, 0.35);
+      --book-font: 'Noto Serif Armenian', Georgia, serif;
+    }
+
+    /* Թեմա 3. Ժամանակակից հրատարակություն */
+    [data-theme="editorial"] {
+      --paper-bg: #FFFFFF;
+      --desk-bg: #ECEEF2;
+      --ink-color: #111827;
+      --muted-ink: #4B5563;
+      --accent-color: #374151;
+      --border-soft: #E5E7EB;
+      --card-tint: #F3F4F6;
+      --hover-tint: rgba(243, 244, 246, 0.9);
+      --link-color: #2563EB;
+      --link-hover: #1D4ED8;
+      --page-shadow: 0 1px 3px rgba(0,0,0,0.05), 0 10px 30px rgba(17, 24, 39, 0.08);
+      --book-font: 'Noto Sans Armenian', sans-serif;
+    }
+
+    /* Թեմա 4. Գիշերային ընթերցանություն */
+    [data-theme="night"] {
+      --paper-bg: #1C1917;
+      --desk-bg: #110F0E;
+      --ink-color: #E7E0D4;
+      --muted-ink: #A89F91;
+      --accent-color: #D4A359;
+      --border-soft: #332D29;
+      --card-tint: #292421;
+      --hover-tint: rgba(46, 40, 36, 0.9);
+      --link-color: #60A5FA;
+      --link-hover: #93C5FD;
+      --page-shadow: 0 2px 6px rgba(0,0,0,0.4), 0 16px 38px rgba(0, 0, 0, 0.65), inset 0 0 50px rgba(10, 8, 7, 0.45);
+      --book-font: 'Noto Serif Armenian', Georgia, serif;
+    }
+
+    body {
+      background-color: var(--desk-bg);
+      color: var(--ink-color);
+      font-family: var(--book-font);
+      line-height: 1.85;
+      margin: 0;
+      padding: 0;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.3s ease, color 0.3s ease;
+    }
+
+    .font-ui {
+      font-family: 'Noto Sans Armenian', sans-serif;
+    }
+
+    /* Գրքի էջի ոճավորում */
+    .book-page {
+      background-color: var(--paper-bg);
+      color: var(--ink-color);
+      box-shadow: var(--page-shadow);
+      border: 1px solid var(--border-soft);
+      position: relative;
+      transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    /* Գրքի կազմի դեկորատիվ շրջանակ */
+    .cover-frame {
+      border: 2px double var(--accent-color);
+      position: relative;
+      transition: border-color 0.3s ease;
+    }
+
+    .cover-frame::before {
+      content: "";
+      position: absolute;
+      inset: 6px;
+      border: 1px solid var(--border-soft);
+      pointer-events: none;
+    }
+
+    /* Թեմատիկ օգնական դասեր */
+    .theme-ink { color: var(--ink-color); }
+    .theme-muted { color: var(--muted-ink); }
+    .theme-accent { color: var(--accent-color); }
+    .theme-bg-accent { background-color: var(--accent-color); }
+    .theme-border { border-color: var(--border-soft); }
+    .theme-border-accent { border-color: var(--accent-color); }
+    .theme-card-tint { background-color: var(--card-tint); color: var(--muted-ink); }
+    .theme-toc-row:hover { background-color: var(--hover-tint); }
+
+    /* Բովանդակության կետագծեր */
+    .toc-dots {
+      border-bottom: 1px dotted var(--muted-ink);
+      opacity: 0.55;
+      flex-grow: 1;
+      margin: 0 10px;
+      position: relative;
+      top: -5px;
+    }
+
+    /* Նոր գլուխը սկսվում է նոր տողից և նոր բլոկից/էջից */
+    .chapter-start {
+      page-break-before: always;
+      break-before: page;
+    }
+
+    /* Պարբերությունների հասարակ, գեղեցիկ ձևավորում՝ առանց մեծացված սկզբնատառի */
+    .chapter-body p {
+      text-indent: 1.8em;
+      margin-bottom: 1.15em;
+      text-align: justify;
+    }
+
+    /* Ակտիվ հղումներ աղբյուրներում */
+    .source-link {
+      color: var(--link-color);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      word-break: break-all;
+      transition: color 0.15s;
+    }
+    .source-link:hover {
+      color: var(--link-hover);
+      opacity: 0.88;
+    }
+
+    /* Չընտրվող վերնագիր 3x քլիքի ժամանակ, որպեսզի տեքստը չկապտի */
+    #main-book-title {
+      user-select: none;
+      -webkit-user-select: none;
+      cursor: default;
+    }
+
+    /* Տպագրության (PDF) կարգավորումներ */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+        color: #111111 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .book-page {
+        box-shadow: none !important;
+        border: none !important;
+        background: #FFFFFF !important;
+        color: #111111 !important;
+        margin: 0 !important;
+        padding: 15mm 18mm !important;
+        width: 100% !important;
+        max-width: 100% !important;
+        page-break-after: always;
+        break-after: page;
+      }
+      .chapter-start {
+        page-break-before: always;
+        break-before: page;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen py-6 px-3 sm:px-6 lg:px-8">
+
+  <!-- ԸՆԹԵՐՑՈՂԻ ԴԻԶԱՅՆԻ ԸՆՏՐՈՒԹՅԱՆ ՎԱՀԱՆԱԿ (Հասանելի է բոլոր ընթերցողներին) -->
+  <div id="reader-theme-bar" class="no-print max-w-4xl mx-auto mb-5 flex flex-wrap items-center justify-between gap-2.5 px-4 py-2.5 rounded-2xl book-page font-ui">
+    <div class="flex items-center gap-2 text-xs font-semibold theme-muted">
+      <i class="fa-solid fa-palette theme-accent"></i>
+      <span>Գրքի ձևավորում.</span>
+    </div>
+    <div id="theme-buttons-group" class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+      <button type="button" data-theme-btn="parchment" onclick="setBookTheme('parchment')"
+        class="theme-selector-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition">
+        <span class="w-3 h-3 rounded-full bg-[#FAF7F0] border border-[#8C6239]"></span>
+        <span>Դասական մագաղաթ</span>
+      </button>
+
+      <button type="button" data-theme-btn="atlas" onclick="setBookTheme('atlas')"
+        class="theme-selector-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition">
+        <span class="w-3 h-3 rounded-full bg-[#F4F7FA] border border-[#1E4E79]"></span>
+        <span>Աշխարհագրական ատլաս</span>
+      </button>
+
+      <button type="button" data-theme-btn="editorial" onclick="setBookTheme('editorial')"
+        class="theme-selector-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition">
+        <span class="w-3 h-3 rounded-full bg-[#FFFFFF] border border-[#374151]"></span>
+        <span>Ժամանակակից հրատարակություն</span>
+      </button>
+
+      <button type="button" data-theme-btn="night" onclick="setBookTheme('night')"
+        class="theme-selector-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-medium border transition">
+        <span class="w-3 h-3 rounded-full bg-[#1C1917] border border-[#D4A359]"></span>
+        <span>Գիշերային ընթերցանություն</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Հեղինակի կառավարման վահանակ (Թաքնված է մինչև մուտք գործելը) -->
+  <div id="author-toolbar" class="hidden no-print sticky top-3 z-40 max-w-4xl mx-auto mb-6 bg-stone-900/95 text-stone-100 backdrop-blur-md rounded-2xl shadow-2xl border border-amber-700/40 px-4 py-3 font-ui">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-amber-600/20 text-amber-400 border border-amber-500/30">
+          <i class="fa-solid fa-feather-pointed text-sm"></i>
+        </span>
+        <div>
+          <div class="flex items-center gap-2">
+            <p class="text-xs text-amber-400 font-semibold uppercase tracking-wider">Հեղինակի ռեժիմ</p>
+            <span id="firebase-sync-badge" class="inline-flex items-center gap-1 text-[11px] px-2 py-0.5 rounded-full bg-stone-800 text-stone-300 border border-stone-700">
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
+              <span>Միանում է...</span>
+            </span>
+          </div>
+          <p class="text-xs text-stone-300">Բարի գալուստ, <strong class="text-white">Emanuel</strong></p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button onclick="openChapterModal()" class="inline-flex items-center gap-1.5 bg-amber-600 hover:bg-amber-500 text-white text-xs sm:text-sm font-medium px-3.5 py-2 rounded-xl shadow transition">
+          <i class="fa-solid fa-plus"></i>
+          <span>Ավելացնել նոր գլուխ</span>
+        </button>
+
+        <button onclick="syncToFirebase()" class="inline-flex items-center gap-1.5 bg-sky-800 hover:bg-sky-700 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition" title="Պահպանել և սինխրոնացնել Firebase-ում">
+          <i class="fa-solid fa-cloud-arrow-up"></i>
+          <span class="hidden sm:inline">Պահպանել Online</span>
+        </button>
+
+        <button onclick="openPrefaceModal()" class="inline-flex items-center gap-1.5 bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition">
+          <i class="fa-solid fa-pen-nib"></i>
+          <span>Խմբագրել նախաբանը</span>
+        </button>
+
+        <button onclick="window.print()" class="inline-flex items-center gap-1.5 bg-stone-700 hover:bg-stone-600 text-stone-100 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition" title="Տպել կամ պահպանել PDF">
+          <i class="fa-solid fa-print"></i>
+          <span class="hidden sm:inline">Տպել / PDF</span>
+        </button>
+
+        <button onclick="exportBookHTML()" class="inline-flex items-center gap-1.5 bg-emerald-700 hover:bg-emerald-600 text-white text-xs sm:text-sm font-medium px-3 py-2 rounded-xl transition" title="Ներբեռնել ամբողջական HTML գիրքը">
+          <i class="fa-solid fa-download"></i>
+          <span class="hidden sm:inline">Արտահանել HTML</span>
+        </button>
+
+        <button onclick="logoutAuthor()" class="inline-flex items-center gap-1.5 bg-rose-900/70 hover:bg-rose-800 text-rose-200 text-xs sm:text-sm font-medium px-3 py-2 rounded-xl border border-rose-700/50 transition">
+          <i class="fa-solid fa-right-from-bracket"></i>
+          <span>Դուրս գալ</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ծանուցումների (Toast) պատուհան -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 font-ui pointer-events-none"></div>
+
+  <!-- ԳՐՔԻ ՀԻՄՆԱԿԱՆ ԿՈՆՏԵՅՆԵՐ -->
+  <main id="book-wrapper" class="max-w-4xl mx-auto space-y-10 pb-16">
+
+    <!-- ԷՋ 1: ԳՐՔԻ ԿԱԶՄ / ՏԻՏՂՈՍԱԹԵՐԹ -->
+    <section class="book-page rounded-2xl p-6 sm:p-12 md:p-16 min-h-[72vh] flex flex-col justify-between">
+      <div class="cover-frame rounded-xl p-8 sm:p-14 md:p-16 flex-grow flex flex-col justify-between text-center">
+        <div class="pt-4">
+          <p class="text-xs sm:text-sm uppercase tracking-[0.22em] theme-accent font-semibold mb-2">
+            «Մխիթար Սեբաստացի» կրթահամալիր
+          </p>
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] theme-muted font-medium mb-3">
+            Սովորողների հետազոտական աշխատանքների ժողովածու
+          </p>
+          <div class="w-24 h-[1px] theme-bg-accent opacity-50 mx-auto"></div>
+        </div>
+
+        <div class="my-12">
+          <!-- Գաղտնի մուտքի տրիգերը կցված է այս վերնագրին (3x ձախ քլիք + EEEmmm) -->
+          <h1 id="main-book-title" class="text-3xl sm:text-5xl md:text-6xl font-bold theme-ink leading-tight tracking-tight mb-6">
+            Աշխարհը մեր տեսանկյունից
+          </h1>
+          <p class="text-base sm:text-xl theme-muted max-w-xl mx-auto italic leading-relaxed">
+            Հետազոտական հոդվածներ տարբեր երկրների պատմության, մշակույթի, տնտեսության և զարգացման ուղիների մասին
+          </p>
+        </div>
+
+        <div class="pb-2">
+          <div class="flex items-center justify-center gap-3 theme-accent mb-4">
+            <span class="w-12 h-[1px] theme-bg-accent opacity-40"></span>
+            <i class="fa-solid fa-compass text-lg"></i>
+            <span class="w-12 h-[1px] theme-bg-accent opacity-40"></span>
+          </div>
+          <p class="text-sm sm:text-base font-medium theme-ink">
+            Հետազոտական աշխատանքների ղեկավար և ժողովածուի կազմող՝ <span class="font-semibold">Էմանուել Ագջոյան</span>
+          </p>
+          <p id="book-year" class="text-xs theme-muted mt-1.5 font-ui">2026–2027 ուսումնական տարի</p>
+        </div>
+      </div>
+
+      <div class="text-center text-xs theme-muted pt-6 font-ui">
+        Էջ 1
+      </div>
+    </section>
+
+    <!-- ԷՋ 2: ԸՆԴՀԱՆՈՒՐ ՆԱԽԱԲԱՆ -->
+    <section id="preface-section" class="book-page chapter-start rounded-2xl p-6 sm:p-12 md:p-16 scroll-mt-24">
+      <div id="preface-author-bar" class="hidden no-print flex items-center justify-end mb-6 pb-3 border-b border-dashed theme-border font-ui">
+        <span class="text-[11px] theme-muted mr-auto">Նախաբանի կառավարում.</span>
+        <button onclick="openPrefaceModal()" class="px-3 py-1 rounded-lg text-xs font-medium bg-amber-700 hover:bg-amber-600 text-white transition">
+          <i class="fa-solid fa-pen-to-square mr-1"></i>Խմբագրել նախաբանը
+        </button>
+      </div>
+
+      <header class="mb-8 text-center sm:text-left">
+        <span class="text-xs uppercase tracking-[0.2em] theme-accent font-ui font-semibold">Մուտք</span>
+        <h2 class="text-2xl sm:text-3xl font-bold theme-ink mt-1">Նախաբան</h2>
+        <div class="w-16 h-[2px] theme-bg-accent opacity-60 mt-4 mx-auto sm:mx-0"></div>
+      </header>
+
+      <div id="preface-body" class="chapter-body text-base sm:text-[17px] theme-ink">
+        <!-- Լրացվում է JS-ով -->
+      </div>
+
+      <div class="mt-8 text-right italic text-sm theme-muted">
+        — «Մխիթար Սեբաստացի» կրթահամալիր<br>
+        Ղեկավար և կազմող՝ Էմանուել Ագջոյան
+      </div>
+
+      <footer class="mt-12 pt-4 border-t theme-border flex items-center justify-between text-xs theme-muted font-ui">
+        <a href="#toc-section" class="no-print hover:opacity-80 transition inline-flex items-center gap-1 theme-accent">
+          <i class="fa-solid fa-arrow-down text-[10px]"></i>
+          <span>Բովանդակություն</span>
+        </a>
+        <span class="font-semibold">Էջ 2</span>
+      </footer>
+    </section>
+
+    <!-- ԷՋ 3: ԱՎՏՈՄԱՏ ԲՈՎԱՆԴԱԿՈՒԹՅՈՒՆ -->
+    <section id="toc-section" class="book-page chapter-start rounded-2xl p-6 sm:p-12 md:p-16 scroll-mt-24">
+      <div class="border-b-2 theme-border pb-4 mb-8 flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <span class="text-xs uppercase tracking-widest theme-accent font-ui font-semibold">Ուղեցույց</span>
+          <h2 class="text-2xl sm:text-3xl font-bold theme-ink mt-1">Բովանդակություն</h2>
+        </div>
+        <span id="toc-count-badge" class="text-xs font-ui theme-card-tint px-3 py-1 rounded-full">
+          0 գլուխ
+        </span>
+      </div>
+
+      <!-- Հեղինակի հուշում վերադասավորման մասին -->
+      <div id="toc-author-hint" class="hidden no-print mb-5 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs font-ui flex items-center gap-2">
+        <i class="fa-solid fa-arrows-up-down text-amber-600"></i>
+        <span>Օգտագործեք <strong>▲</strong> և <strong>▼</strong> կոճակները՝ թեմաները վերև կամ ներքև տեղափոխելու համար։ Գրքի գլուխներն ու էջերի համարները կթարմացվեն ավտոմատ։</span>
+      </div>
+
+      <!-- Ավտոմատ գեներացվող ցանկ -->
+      <div id="toc-list" class="space-y-3.5">
+        <!-- Լրացվում է JS-ով -->
+      </div>
+
+      <div class="mt-12 pt-4 border-t theme-border flex justify-between items-center text-xs theme-muted font-ui">
+        <span>«Մխիթար Սեբաստացի» կրթահամալիր • Աշխարհը մեր տեսանկյունից</span>
+        <span>Էջ 3</span>
+      </div>
+    </section>
+
+    <!-- ԳԼՈՒԽՆԵՐԻ ԿՈՆՏԵՅՆԵՐ (Ամեն նոր գլուխ սկսվում է նոր բլոկից/էջից) -->
+    <div id="chapters-container" class="space-y-10">
+      <!-- Գլուխները գեներացվում են JS-ով -->
+    </div>
+
+  </main>
+
+  <!-- ՆԱԽԱԲԱՆԻ ԽՄԲԱԳՐՄԱՆ ՄՈԴԱԼ ՊԱՏՈՒՀԱՆ -->
+  <div id="preface-modal" class="hidden no-print fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 font-ui overflow-y-auto">
+    <div class="bg-[#FAF7F0] border border-[#D4C9B4] rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-8 my-auto relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-4 mb-5">
+        <div>
+          <h3 class="text-lg sm:text-xl font-bold text-stone-900">Խմբագրել գրքի նախաբանը</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Ամեն պարբերություն առանձնացրեք նոր տողով։</p>
+        </div>
+        <button onclick="closePrefaceModal()" class="text-stone-400 hover:text-stone-700 p-2 rounded-lg transition">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <form onsubmit="savePreface(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Նախաբանի տեքստ *</label>
+          <textarea id="preface-content-input" rows="11" required
+            class="w-full px-3.5 py-3 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-600"
+            placeholder="Գրեք գրքի ընդհանուր նախաբանն այստեղ..."></textarea>
+        </div>
+
+        <div class="flex items-center justify-between gap-3 pt-3 border-t border-stone-200">
+          <button type="button" onclick="resetDefaultPreface()" class="px-3.5 py-2 rounded-xl text-xs font-medium text-amber-800 hover:bg-amber-100/70 transition">
+            Վերականգնել սկզբնական նախաբանը
+          </button>
+          <div class="flex items-center gap-3">
+            <button type="button" onclick="closePrefaceModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-200/70 transition">
+              Չեղարկել
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-800 hover:bg-amber-700 text-white shadow transition">
+              Պահպանել նախաբանը
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ՋՆՋԵԼՈՒ ՀԱՍՏԱՏՄԱՆ ՄՈԴԱԼ -->
+  <div id="delete-modal" class="hidden no-print fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 font-ui">
+    <div class="bg-[#FAF7F0] border border-[#D4C9B4] rounded-2xl shadow-2xl max-w-sm w-full p-6 text-center">
+      <div class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-3">
+        <i class="fa-solid fa-trash-can text-lg"></i>
+      </div>
+      <h4 class="text-lg font-bold text-stone-900 mb-1">Ջնջե՞լ այս գլուխը</h4>
+      <p id="delete-modal-text" class="text-xs text-stone-600 mb-5">Այս գործողությունը կհեռացնի գլուխը գրքից և կթարմացնի էջերի համարակալումը։</p>
+      <div class="flex items-center justify-center gap-3">
+        <button onclick="closeDeleteModal()" class="px-4 py-2 rounded-xl text-sm font-medium bg-stone-200 hover:bg-stone-300 text-stone-800 transition">
+          Ոչ, թողնել
+        </button>
+        <button id="confirm-delete-btn" class="px-4 py-2 rounded-xl text-sm font-semibold bg-rose-600 hover:bg-rose-700 text-white transition">
+          Այո, ջնջել
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ԳԱՂՏՆԻ ՄՈՒՏՔԻ ՄՈԴԱԼ ՊԱՏՈՒՀԱՆ -->
+  <div id="login-modal" class="hidden no-print fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-sm flex items-center justify-center p-4 font-ui">
+    <div class="bg-[#FAF7F0] border border-[#D4C9B4] rounded-2xl shadow-2xl max-w-md w-full p-6 sm:p-8 relative">
+      <button onclick="closeLoginModal()" class="absolute top-4 right-4 text-stone-400 hover:text-stone-700 p-2 rounded-lg transition">
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <div class="text-center mb-6">
+        <div class="w-12 h-12 rounded-2xl bg-amber-800/10 text-amber-800 flex items-center justify-center mx-auto mb-3 border border-amber-800/20">
+          <i class="fa-solid fa-key text-xl"></i>
+        </div>
+        <h3 class="text-xl font-bold text-stone-900">Հեղինակի մուտք</h3>
+        <p class="text-xs text-stone-500 mt-1">Մուտքագրեք հեղինակային տվյալները՝ գիրքը խմբագրելու համար</p>
+      </div>
+
+      <form id="login-form" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Մուտքանուն</label>
+          <input type="text" id="login-username" required autocomplete="off"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+            placeholder="Մուտքանուն">
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">Գաղտնաբառ</label>
+          <input type="password" id="login-password" required
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+            placeholder="••••••••">
+        </div>
+
+        <p id="login-error" class="hidden text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2">
+          Սխալ մուտքանուն կամ գաղտնաբառ։ Փորձեք կրկին։
+        </p>
+
+        <button type="submit" class="w-full bg-amber-800 hover:bg-amber-700 text-white font-semibold py-2.5 rounded-xl shadow-md transition text-sm">
+          Մուտք գործել
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ԳԼԽԻ ԱՎԵԼԱՑՄԱՆ / ԽՄԲԱԳՐՄԱՆ ՄՈԴԱԼ ՊԱՏՈՒՀԱՆ -->
+  <div id="chapter-modal" class="hidden no-print fixed inset-0 z-50 bg-stone-950/65 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 font-ui overflow-y-auto">
+    <div class="bg-[#FAF7F0] border border-[#D4C9B4] rounded-2xl shadow-2xl max-w-3xl w-full p-5 sm:p-8 my-auto relative max-h-[92vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b border-stone-200 pb-4 mb-5">
+        <div>
+          <h3 id="chapter-modal-title" class="text-lg sm:text-xl font-bold text-stone-900">Ավելացնել նոր գլուխ</h3>
+          <p class="text-xs text-stone-500 mt-0.5">Ավելացված տեքստից ավտոմատ կհեռացվեն կրկնվող տիտղոսային տողերն ու «Բովանդակություն» բաժինը։</p>
+        </div>
+        <button onclick="closeChapterModal()" class="text-stone-400 hover:text-stone-700 p-2 rounded-lg transition">
+          <i class="fa-solid fa-xmark text-xl"></i>
+        </button>
+      </div>
+
+      <form id="chapter-form" onsubmit="saveChapter(event)" class="space-y-4">
+        <input type="hidden" id="edit-chapter-id">
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Երկիր / Հետազոտական աշխատանքի վերնագիր *</label>
+            <input type="text" id="chapter-title-input" required
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+              placeholder="Օրինակ՝ Շվեյցարիա. չեզոքության գինը">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-700 mb-1.5">Տարածաշրջան</label>
+            <input type="text" id="chapter-region-input"
+              class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+              placeholder="Օրինակ՝ Կենտրոնական Եվրոպա">
+          </div>
+        </div>
+
+        <!-- Սովորողի տվյալներ և գրախոս -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 bg-amber-50/70 p-3.5 rounded-xl border border-amber-200/80">
+          <div>
+            <label class="block text-xs font-semibold text-stone-800 mb-1.5">
+              <i class="fa-solid fa-user-graduate text-amber-800 mr-1"></i>Սովորող (անուն, ազգանուն, դասարան) *
+            </label>
+            <input type="text" id="chapter-student-input" required
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+              placeholder="Օրինակ՝ Արեն Կարսեցյան, 11-րդ դասարան">
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-stone-800 mb-1.5">
+              <i class="fa-solid fa-user-check text-amber-800 mr-1"></i>Գրախոս <span class="font-normal text-stone-500">(ըստ ցանկության)</span>
+            </label>
+            <input type="text" id="chapter-reviewer-input"
+              class="w-full px-3.5 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+              placeholder="Օրինակ՝ Աննա Օհանյան">
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-1.5">
+            <label class="block text-xs font-semibold text-stone-700">Հետազոտական նյութի տեքստ *</label>
+            <span class="text-[11px] text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Բովանդակության և տիտղոսային էջերը կմաքրվեն ավտոմատ
+            </span>
+          </div>
+          <textarea id="chapter-content-input" rows="9" required
+            class="w-full px-3.5 py-3 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-600"
+            placeholder="Տեղադրեք կամ գրեք հետազոտական տեքստն այստեղ... Ամեն պարբերություն բաժանեք նոր տողով։"></textarea>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-stone-700 mb-1.5">
+            Օգտագործված աղբյուրներ <span class="font-normal text-stone-500">(Հղումները՝ http/https, ավտոմատ կդառնան ակտիվ)</span>
+          </label>
+          <textarea id="chapter-sources-input" rows="3"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm focus:outline-none focus:ring-2 focus:ring-amber-600"
+            placeholder="Յուրաքանչյուր աղբյուր նոր տողից, օրինակ՝&#10;1. Համաշխարհային բանկի զեկույց - https://www.worldbank.org&#10;2. ՄԱԿ-ի վիճակագրական տվյալներ - https://data.un.org"></textarea>
+        </div>
+
+        <div class="flex items-center justify-end gap-3 pt-3 border-t border-stone-200">
+          <button type="button" onclick="closeChapterModal()" class="px-4 py-2.5 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-200/70 transition">
+            Չեղարկել
+          </button>
+          <button type="submit" class="px-5 py-2.5 rounded-xl text-sm font-semibold bg-amber-800 hover:bg-amber-700 text-white shadow transition">
+            Պահպանել գլուխը
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+    import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-database.js";
+
+    // =========================================================================
+    // 0. FIREBASE REALTIME DATABASE ԿԱՐԳԱՎՈՐՈՒՄՆԵՐ
+    // =========================================================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyD_hv1sGX_Q8KFIa26Id-aiZZg2wNUUmwE",
+      authDomain: "grafik-system-554ec.firebaseapp.com",
+      databaseURL: "https://grafik-system-554ec-default-rtdb.firebaseio.com",
+      projectId: "grafik-system-554ec",
+      storageBucket: "grafik-system-554ec.firebasestorage.app",
+      messagingSenderId: "171412577503",
+      appId: "1:171412577503:web:be43cb5047d811cf7a9d6a",
+      measurementId: "G-TWWYGVHJZY"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    // Առանձին ուղի գրքի համար, որպեսզի չխանգարի schedules/ տվյալներին
+    const BOOK_DB_PATH = 'books/ashxarhy_mer_tesankyunic';
+
+    // =========================================================================
+    // 1. ՍԿԶԲՆԱԿԱՆ ՏՎՅԱԼՆԵՐ ԵՎ ՊԱՀՊԱՆՈՒՄ (STATE & DUAL STORAGE)
+    // =========================================================================
+    const STORAGE_KEY = 'ashxarhy_mer_tesankyunic_chapters_v1';
+    const PREFACE_STORAGE_KEY = 'ashxarhy_mer_tesankyunic_preface_v1';
+    const THEME_STORAGE_KEY = 'ashxarhy_mer_tesankyunic_theme_v1';
+    const AUTH_SESSION_KEY = 'ashxarhy_author_logged_in';
+
+    const DEFAULT_PREFACE = `Սույն հետազոտական ժողովածուն ստեղծվել է «Մխիթար Սեբաստացի» կրթահամալիրում՝ սովորողների անհատական և խմբային հետազոտական աշխատանքների հիման վրա, հետազոտական աշխատանքների ղեկավար Էմանուել Ագջոյանի համակարգմամբ և գիտամեթոդական ուղղորդմամբ։
+
+Աշխարհը բազմազան է, բազմաշերտ և անընդհատ փոփոխվող։ Յուրաքանչյուր երկիր ունի իր ուրույն պատմական հիշողությունը, մշակութային կոդը, տնտեսական զարգացման ճանապարհն ու ապագայի տեսլականը։ Երբեմն հեռավոր թվացող պետությունների փորձը կարող է դառնալ արժեքավոր դաս, իսկ հարևան կամ բարեկամ երկրների անցած ուղին՝ խորը վերլուծության առիթ։
+
+«Աշխարհը մեր տեսանկյունից» ժողովածուն նպատակ ունի ճանաչել և վերլուծել աշխարհի տարբեր անկյուններում ձևավորված քաղաքակրթական, տնտեսական և հասարակական մոդելները՝ դիտարկելով դրանք կրթահամալիրի սովորողների սեփական հայացքով, վերլուծական մտածողությամբ և հետաքրքրությունների շրջանակով։
+
+Այս գրքի էջերում ներկայացված ուսումնասիրությունները միայն փաստերի ու վիճակագրության շարադրանք չեն։ Դրանք սովորողների ինքնուրույն հետազոտական փորձառության արդյունք են՝ հասկանալու, թե ինչպես են տարբեր ժողովուրդներ հաղթահարել պատմական մարտահրավերները, ինչպես են համադրել ազգային ավանդույթներն ու ժամանակակից տեխնոլոգիական առաջընթացը, և ինչ կարող ենք քաղել այդ համաշխարհային խճանկարից։
+
+Ժողովածուն շարունակաբար համալրվող կենդանի աշխատանք է, որտեղ յուրաքանչյուր գլուխ ներկայացնում է մի սովորողի հետազոտական հայացքն ու բացում մի նոր երկրի պատմության և արդիականության դռները։`;
+
+    const DEFAULT_CHAPTERS = [
+      {
+        id: 'ch-switzerland',
+        title: 'Շվեյցարիա. չեզոքության գինը',
+        region: 'Կենտրոնական Եվրոպա',
+        student: 'Արեն Կարսեցյան',
+        reviewer: 'Աննա Օհանյան',
+        content: `Շվեյցարիան Եվրոպայի սրտում գտնվող պետություն է, որի պատմական և քաղաքական ինքնության առանցքը դարեր շարունակ եղել է զինված չեզոքության քաղաքականությունը։ Այն պաշտոնապես ամրագրվել է 1815 թվականի Վիեննայի վեհաժողովում և դարձել երկրի կայունության ու միջազգային հեղինակության կարևորագույն հիմքերից մեկը։
+
+Սակայն չեզոքությունը երբեք չի նշանակել պասիվություն կամ մեկուսացում։ Ընդհակառակը՝ այն պահանջել է հզոր պաշտպանական համակարգ, ճկուն դիվանագիտություն և տնտեսական ինքնաբավություն։ Աշխարհամարտերի տարիներին Շվեյցարիան ստիպված էր հավասարակշռել իր հարաբերությունները հակամարտող կողմերի միջև՝ վճարելով թե՛ տնտեսական, թե՛ բարոյական բարդ փոխզիջումների գինը։
+
+Ժամանակակից աշխարհում Շվեյցարիան շարունակում է մնալ միջազգային բանակցությունների, հումանիտար կազմակերպությունների և ֆինանսական կայունության կենտրոն՝ միաժամանակ վերաիմաստավորելով չեզոքության սահմանները նոր գլոբալ մարտահրավերների պայմաններում։`,
+        sources: `Շվեյցարիայի Համադաշնության պաշտոնական պորտալ - https://www.admin.ch
+Շվեյցարիայի պատմական բառարան (Historical Dictionary of Switzerland) - https://hls-dhs-dss.ch`
+      },
+      {
+        id: 'ch-armenia',
+        title: 'Հայաստան. պատմամշակութային ժառանգությունը և ժամանակակից զարգացումը',
+        region: 'Հարավային Կովկաս',
+        student: 'Հետազոտական խումբ',
+        reviewer: '',
+        content: `Հայաստանը հնագույն քաղաքակրթության օրրաններից մեկն է, որը դարեր շարունակ գտնվել է Արևելքի և Արևմուտքի մշակութային ու առևտրային խաչմերուկում։ Լեռնային ռելիեֆը, ինքնատիպ ճարտարապետությունը և գրավոր հարուստ ժառանգությունը ձևավորել են ազգային ուրույն ինքնություն։
+
+Ժամանակակից աշխարհում Հայաստանը առանձնանում է տեղեկատվական տեխնոլոգիաների, ստեղծարար կրթության և գիտահետազոտական նախաձեռնությունների արագ աճով։ Երևանը և մարզային տեխնոլոգիական կենտրոնները դառնում են նորարարական գաղափարների հարթակներ՝ կապելով տեղական ներուժը միջազգային շուկաների հետ։
+
+Միևնույն ժամանակ, երկրի կայուն զարգացման կարևորագույն ուղղություններից են կանաչ էներգետիկայի խթանումը, պատմական հուշարձանների պահպանությունը և տարածաշրջանային հաղորդակցության ուղիների արդիականացումը։`,
+        sources: `Հայաստանի Հանրապետության վիճակագրական կոմիտե - https://www.armstat.am
+ՅՈՒՆԵՍԿՕ-ի համաշխարհային ժառանգության ցանկ (Հայաստան) - https://whc.unesco.org/en/statesparties/am
+Համաշխարհային բանկի տվյալներ Հայաստանի վերաբերյալ - https://data.worldbank.org/country/armenia`
+      },
+      {
+        id: 'ch-japan',
+        title: 'Ճապոնիա. ավանդույթների և տեխնոլոգիական առաջընթացի համադրությունը',
+        region: 'Արևելյան Ասիա',
+        student: 'Հետազոտական խումբ',
+        reviewer: '',
+        content: `Ճապոնիան եզակի օրինակ է այն բանի, թե ինչպես կարող է հասարակությունը պահպանել իր դարավոր էթիկական նորմերն ու մշակութային ծեսերը՝ միաժամանակ լինելով համաշխարհային տեխնոլոգիական առաջատար։ Կիոտոյի հնագույն տաճարների և Տոկիոյի գերժամանակակից երկնաքերերի հարևանությունը արտացոլում է երկրի ներքին ներդաշնակությունը։
+
+Հետպատերազմյան տնտեսական հրաշքից հետո Ճապոնիան կենտրոնացավ ռոբոտաշինության, ճշգրիտ մեքենաշինության, արագընթաց երկաթուղիների (Շինկանսեն) և էներգախնայող տեխնոլոգիաների վրա։ Կրթական համակարգը և աշխատանքային կարգապահությունը հանդիսանում են այդ հաջողության հիմնասյուները։
+
+Այսօր Ճապոնիան կանգնած է ժողովրդագրական նոր մարտահրավերների առջև, որոնց լուծման համար կիրառում է արհեստական բանականության և ավտոմատացման առաջադեմ լուծումներ։`,
+        sources: `Ճապոնիայի կառավարության պաշտոնական պորտալ - https://www.japan.go.jp
+Ճապոնիայի վիճակագրության բյուրո - https://www.stat.go.jp/english
+Տնտեսական համագործակցության և զարգացման կազմակերպություն (OECD Japan) - https://www.oecd.org/japan`
+      }
+    ];
+
+    let chapters = [];
+    let prefaceText = DEFAULT_PREFACE;
+    let currentTheme = 'parchment';
+    let isAuthorLoggedIn = false;
+    let chapterToDeleteId = null;
+    let isSavingToCloud = false;
+
+    function updateSyncStatus(state, customText = '') {
+      const badge = document.getElementById('firebase-sync-badge');
+      if (!badge) return;
+
+      const states = {
+        syncing: {
+          dot: 'bg-amber-400 animate-pulse',
+          text: customText || 'Պահպանվում է Online...',
+          classes: 'bg-amber-950/80 text-amber-200 border-amber-700/60'
+        },
+        online: {
+          dot: 'bg-emerald-400',
+          text: customText || 'Online • Պահպանված է',
+          classes: 'bg-emerald-950/80 text-emerald-200 border-emerald-700/60'
+        },
+        offline: {
+          dot: 'bg-rose-400',
+          text: customText || 'Offline (Local պահպանված)',
+          classes: 'bg-rose-950/80 text-rose-200 border-rose-700/60'
+        }
+      };
+
+      const cfg = states[state] || states.online;
+      badge.className = `inline-flex items-center gap-1.5 text-[11px] px-2.5 py-0.5 rounded-full border ${cfg.classes}`;
+      badge.innerHTML = `<span class="w-1.5 h-1.5 rounded-full ${cfg.dot}"></span><span>${escapeHTML(cfg.text)}</span>`;
+    }
+
+    function loadLocalState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          chapters = JSON.parse(saved);
+        } else {
+          chapters = JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
+          saveLocalChapters();
+        }
+      } catch (e) {
+        chapters = JSON.parse(JSON.stringify(DEFAULT_CHAPTERS));
+      }
+
+      try {
+        const savedPreface = localStorage.getItem(PREFACE_STORAGE_KEY);
+        prefaceText = savedPreface !== null ? savedPreface : DEFAULT_PREFACE;
+      } catch (e) {
+        prefaceText = DEFAULT_PREFACE;
+      }
+
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme && ['parchment', 'atlas', 'editorial', 'night'].includes(savedTheme)) {
+          currentTheme = savedTheme;
+        }
+      } catch (e) {
+        currentTheme = 'parchment';
+      }
+
+      applyTheme(currentTheme, false);
+      isAuthorLoggedIn = sessionStorage.getItem(AUTH_SESSION_KEY) === 'true';
+    }
+
+    function saveLocalChapters() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(chapters));
+      } catch (e) {
+        showToast('Չհաջողվեց պահպանել տվյալները բրաուզերում', 'error');
+      }
+    }
+
+    function saveLocalPreface() {
+      try {
+        localStorage.setItem(PREFACE_STORAGE_KEY, prefaceText);
+      } catch (e) {
+        showToast('Չհաջողվեց պահպանել նախաբանը բրաուզերում', 'error');
+      }
+    }
+
+    async function saveState(showSuccessToast = false) {
+      saveLocalChapters();
+      saveLocalPreface();
+      await pushBookToFirebase(showSuccessToast);
+    }
+
+    async function pushBookToFirebase(showSuccessToast = false) {
+      isSavingToCloud = true;
+      updateSyncStatus('syncing', 'Պահպանվում է Online...');
+      try {
+        await set(ref(db, BOOK_DB_PATH), {
+          chapters: chapters,
+          preface: prefaceText,
+          updatedAt: Date.now()
+        });
+        updateSyncStatus('online', 'Online • Պահպանված է');
+        if (showSuccessToast) {
+          showToast('Բոլոր տվյալները պահպանվեցին Firebase Online բազայում։', 'success');
+        }
+      } catch (err) {
+        console.error('Firebase save error:', err);
+        updateSyncStatus('offline', 'Կապի խնդիր (պահպանված է տեղում)');
+        if (showSuccessToast) {
+          showToast('Առցանց բազայի հետ կապ չկա, բայց տվյալները պահպանված են բրաուզերում։', 'error');
+        }
+      } finally {
+        isSavingToCloud = false;
+      }
+    }
+
+    async function initFirebaseSync() {
+      updateSyncStatus('syncing', 'Սինխրոնացվում է...');
+      const bookRef = ref(db, BOOK_DB_PATH);
+
+      try {
+        const snapshot = await get(bookRef);
+        if (!snapshot.exists()) {
+          await pushBookToFirebase(false);
+        } else {
+          const remoteData = snapshot.val();
+          if (remoteData && Array.isArray(remoteData.chapters)) {
+            chapters = remoteData.chapters;
+            saveLocalChapters();
+          }
+          if (remoteData && typeof remoteData.preface === 'string' && remoteData.preface.trim()) {
+            prefaceText = remoteData.preface;
+            saveLocalPreface();
+          }
+          renderBook();
+          updateSyncStatus('online', 'Online • Պահպանված է');
+        }
+      } catch (err) {
+        console.error('Firebase initial load error:', err);
+        updateSyncStatus('offline', 'Offline ռեժիմ');
+      }
+
+      onValue(bookRef, (snapshot) => {
+        if (isSavingToCloud || !snapshot.exists()) return;
+        const data = snapshot.val();
+        let changed = false;
+
+        if (data && Array.isArray(data.chapters)) {
+          const remoteStr = JSON.stringify(data.chapters);
+          if (remoteStr !== JSON.stringify(chapters)) {
+            chapters = data.chapters;
+            saveLocalChapters();
+            changed = true;
+          }
+        }
+
+        if (data && typeof data.preface === 'string' && data.preface.trim() && data.preface !== prefaceText) {
+          prefaceText = data.preface;
+          saveLocalPreface();
+          changed = true;
+        }
+
+        if (changed) {
+          renderBook();
+        }
+        updateSyncStatus('online', 'Online • Պահպանված է');
+      }, (error) => {
+        console.error('Firebase listener error:', error);
+        updateSyncStatus('offline', 'Offline ռեժիմ');
+      });
+    }
+
+    // =========================================================================
+    // 1.1 ԳՐՔԻ ԴԻԶԱՅՆԻ (ԹԵՄԱՅԻ) ԸՆՏՐՈՒԹՅՈՒՆ ԸՆԹԵՐՑՈՂՆԵՐԻ ՀԱՄԱՐ
+    // =========================================================================
+    function setBookTheme(themeName) {
+      applyTheme(themeName, true);
+    }
+
+    function applyTheme(themeName, persist = true) {
+      currentTheme = themeName;
+      if (themeName === 'parchment') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeName);
+      }
+
+      if (persist) {
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, themeName);
+        } catch (e) {}
+      }
+
+      document.querySelectorAll('.theme-selector-btn').forEach((btn) => {
+        const isSelected = btn.getAttribute('data-theme-btn') === themeName;
+        if (isSelected) {
+          btn.style.backgroundColor = 'var(--accent-color)';
+          btn.style.color = '#FFFFFF';
+          btn.style.borderColor = 'var(--accent-color)';
+        } else {
+          btn.style.backgroundColor = 'var(--card-tint)';
+          btn.style.color = 'var(--ink-color)';
+          btn.style.borderColor = 'var(--border-soft)';
+        }
+      });
+    }
+
+    // =========================================================================
+    // 2. ՆԵՐԴՐՎԱԾ «ԲՈՎԱՆԴԱԿՈՒԹՅՈՒՆ» ԵՎ ՏԻՏՂՈՍԱՅԻՆ ԷՋԻ ԱՎՏՈՄԱՏ ՄԱՔՐՈՒՄ
+    // =========================================================================
+    function stripEmbeddedTOC(rawText) {
+      if (!rawText) return '';
+
+      const lines = rawText.split(/\r?\n/);
+      const cleanedLines = [];
+      let skippingTocBlock = false;
+
+      const isTocEntryLine = (line) => {
+        const trimmed = line.trim();
+        if (!trimmed) return false;
+        const hasDotsAndPage = /(\.{3,}|…+|\s{4,})\s*\d+\s*$/.test(trimmed);
+        const isShortNumberedPageLine = trimmed.length < 95 && /^(Գլուխ\s*\d+|Մաս\s*\d+|\d+[\.\)])\s+.+\s+\d+\s*$/i.test(trimmed);
+        return hasDotsAndPage || isShortNumberedPageLine;
+      };
+
+      // Կրկնվող տիտղոսային տողերի հայտնաբերում (կրթահամալիր, ղեկավար, ուս. տարի և այլն)
+      const isTitleBoilerplateLine = (line) => {
+        const t = line.trim();
+        if (!t) return false;
+        if (/^[«"„]?Մխիթար Սեբաստացի[»"“]?\s*կրթահամալիր[»"“]?$/i.test(t)) return true;
+        if (/^Հետազոտական աշխատանք$/i.test(t)) return true;
+        if (/^Ղեկավար\s*՝\s*Էմանուել Ագջոյան$/i.test(t)) return true;
+        if (/^20\d{2}\s*[-–]\s*20\d{2}\s*Ուսումնական տարի$/i.test(t)) return true;
+        return false;
+      };
+
+      for (let i = 0; i < lines.length; i++) {
+        const line = lines[i];
+        const trimmed = line.trim();
+
+        // Մաքրում ենք սկզբում պատահաբար մնացած տիտղոսային կրկնվող տողերը
+        if (cleanedLines.length < 6 && isTitleBoilerplateLine(trimmed)) {
+          continue;
+        }
+
+        if (/^(բովանդակություն|table of contents|contents)\s*:?$/i.test(trimmed)) {
+          skippingTocBlock = true;
+          continue;
+        }
+
+        if (skippingTocBlock) {
+          if (trimmed === '') {
+            continue;
+          }
+          if (isTocEntryLine(trimmed)) {
+            continue;
+          }
+          skippingTocBlock = false;
+        }
+
+        if (cleanedLines.length === 0 && isTocEntryLine(trimmed)) {
+          continue;
+        }
+
+        cleanedLines.push(line);
+      }
+
+      return cleanedLines.join('\n').trim();
+    }
+
+    // =========================================================================
+    // 3. ՀՂՈՒՄՆԵՐԻ ԱՎՏՈՄԱՏ ԱԿՏԻՎԱՑՈՒՄ (AUTO-LINKIFY URLs)
+    // =========================================================================
+    function escapeHTML(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    function formatTextWithActiveLinks(text) {
+      const escaped = escapeHTML(text);
+      const urlRegex = /(https?:\/\/[^\s<>"')]+)/g;
+      return escaped.replace(urlRegex, (url) => {
+        return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="source-link">${url} <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a>`;
+      });
+    }
+
+    // =========================================================================
+    // 4. ԷՋԵՐԻ ՀԱՄԱՐԱԿԱԼՄԱՆ ՀԱՇՎԱՐԿ ԵՎ ԳՐՔԻ ԱՐՏԱՊԱՏԿԵՐՈՒՄ (RENDER ENGINE)
+    // =========================================================================
+    function calculateChapterPages() {
+      let currentPage = 4; // Էջ 1: Կազմ, Էջ 2: Նախաբան, Էջ 3: Բովանդակություն
+      const CHARS_PER_PAGE = 2100;
+
+      return chapters.map((ch) => {
+        const startPage = currentPage;
+        const textLength = (ch.content || '').length + (ch.sources || '').length * 0.6;
+        const pageSpan = Math.max(1, Math.ceil(textLength / CHARS_PER_PAGE));
+        currentPage += pageSpan;
+        return {
+          ...ch,
+          startPage,
+          endPage: startPage + pageSpan - 1,
+          pageSpan
+        };
+      });
+    }
+
+    function renderBook() {
+      const computedChapters = calculateChapterPages();
+      const tocListEl = document.getElementById('toc-list');
+      const tocCountBadge = document.getElementById('toc-count-badge');
+      const chaptersContainer = document.getElementById('chapters-container');
+      const authorToolbar = document.getElementById('author-toolbar');
+      const tocAuthorHint = document.getElementById('toc-author-hint');
+      const prefaceAuthorBar = document.getElementById('preface-author-bar');
+      const prefaceBodyEl = document.getElementById('preface-body');
+
+      if (isAuthorLoggedIn) {
+        authorToolbar.classList.remove('hidden');
+        tocAuthorHint.classList.remove('hidden');
+        prefaceAuthorBar.classList.remove('hidden');
+      } else {
+        authorToolbar.classList.add('hidden');
+        tocAuthorHint.classList.add('hidden');
+        prefaceAuthorBar.classList.add('hidden');
+      }
+
+      prefaceBodyEl.innerHTML = (prefaceText || DEFAULT_PREFACE)
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => `<p>${formatTextWithActiveLinks(p)}</p>`)
+        .join('');
+
+      tocCountBadge.textContent = `${computedChapters.length} գլուխ`;
+
+      const prefaceTocItem = `
+        <div class="group theme-toc-row flex items-baseline justify-between gap-2 py-1.5 rounded-lg px-2 -mx-2 transition border-b border-dashed theme-border pb-2.5 mb-1">
+          <div class="flex items-baseline gap-2 min-w-0">
+            <span class="text-xs sm:text-sm font-bold theme-accent shrink-0"><i class="fa-solid fa-feather-pointed text-xs mr-1"></i></span>
+            <a href="#preface-section" class="text-sm sm:text-base font-semibold theme-ink group-hover:opacity-80 transition truncate">
+              Նախաբան
+            </a>
+          </div>
+          <span class="toc-dots hidden sm:block"></span>
+          <a href="#preface-section" class="text-xs sm:text-sm font-bold theme-muted shrink-0 font-ui">
+            Էջ 2
+          </a>
+        </div>
+      `;
+
+      if (computedChapters.length === 0) {
+        tocListEl.innerHTML = prefaceTocItem + `
+          <p class="text-sm theme-muted italic py-4 text-center">
+            Գրքում դեռևս գլուխներ չկան։
+          </p>
+        `;
+      } else {
+        tocListEl.innerHTML = prefaceTocItem + computedChapters.map((ch, idx) => {
+          const isFirst = idx === 0;
+          const isLast = idx === computedChapters.length - 1;
+
+          const reorderControls = isAuthorLoggedIn ? `
+            <div class="no-print inline-flex items-center gap-1 mr-2 theme-card-tint px-1.5 py-0.5 rounded-lg border theme-border font-ui">
+              <button onclick="moveChapter(${idx}, -1)" ${isFirst ? 'disabled' : ''} 
+                class="w-6 h-6 flex items-center justify-center rounded text-xs ${isFirst ? 'opacity-30 cursor-not-allowed' : 'hover:bg-amber-700 hover:text-white'} transition"
+                title="Բարձրացնել վերև">
+                ▲
+              </button>
+              <button onclick="moveChapter(${idx}, 1)" ${isLast ? 'disabled' : ''} 
+                class="w-6 h-6 flex items-center justify-center rounded text-xs ${isLast ? 'opacity-30 cursor-not-allowed' : 'hover:bg-amber-700 hover:text-white'} transition"
+                title="Իջեցնել ներքև">
+                ▼
+              </button>
+            </div>
+          ` : '';
+
+          const studentLabel = ch.student ? ` <span class="text-xs theme-muted font-normal font-ui">— ${escapeHTML(ch.student)}</span>` : '';
+
+          return `
+            <div class="group theme-toc-row flex items-baseline justify-between gap-2 py-1.5 rounded-lg px-2 -mx-2 transition">
+              <div class="flex items-baseline gap-2 min-w-0">
+                ${reorderControls}
+                <span class="text-xs sm:text-sm font-bold theme-accent shrink-0">Գլուխ ${idx + 1}.</span>
+                <a href="#chapter-${ch.id}" class="text-sm sm:text-base font-medium theme-ink group-hover:opacity-80 transition truncate">
+                  ${escapeHTML(ch.title)}${studentLabel}
+                </a>
+              </div>
+              <span class="toc-dots hidden sm:block"></span>
+              <a href="#chapter-${ch.id}" class="text-xs sm:text-sm font-bold theme-muted shrink-0 font-ui">
+                Էջ ${ch.startPage}
+              </a>
+            </div>
+          `;
+        }).join('');
+      }
+
+      chaptersContainer.innerHTML = computedChapters.map((ch, idx) => {
+        const paragraphs = (ch.content || '')
+          .split(/\n+/)
+          .map(p => p.trim())
+          .filter(Boolean)
+          .map(p => `<p>${formatTextWithActiveLinks(p)}</p>`)
+          .join('');
+
+        const sourceLines = (ch.sources || '')
+          .split(/\n+/)
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const sourcesHTML = sourceLines.length > 0 ? `
+          <div class="mt-10 pt-6 border-t theme-border">
+            <h4 class="text-sm sm:text-base font-bold theme-accent uppercase tracking-wider mb-3 flex items-center gap-2">
+              <i class="fa-solid fa-book-bookmark text-xs theme-accent"></i>
+              <span>Օգտագործված աղբյուրներ</span>
+            </h4>
+            <ul class="space-y-2 text-xs sm:text-sm theme-muted font-ui pl-1">
+              ${sourceLines.map(src => `
+                <li class="flex items-start gap-2">
+                  <span class="theme-accent mt-1">•</span>
+                  <span>${formatTextWithActiveLinks(src)}</span>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+        ` : '';
+
+        // Սովորողի և գրախոսի տվյալների բլոկ
+        const hasAuthorMeta = (ch.student && ch.student.trim()) || (ch.reviewer && ch.reviewer.trim());
+        const authorMetaHTML = hasAuthorMeta ? `
+          <div class="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1.5 text-xs sm:text-sm font-ui theme-muted">
+            ${ch.student && ch.student.trim() ? `
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-user-pen text-xs theme-accent"></i>
+                <span>Սովորող՝ <strong class="theme-ink font-semibold">${escapeHTML(ch.student)}</strong></span>
+              </span>
+            ` : ''}
+            ${ch.reviewer && ch.reviewer.trim() ? `
+              <span class="inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-user-check text-xs theme-accent"></i>
+                <span>Գրախոս՝ <strong class="theme-ink font-medium">${escapeHTML(ch.reviewer)}</strong></span>
+              </span>
+            ` : ''}
+          </div>
+        ` : '';
+
+        const authorChapterActions = isAuthorLoggedIn ? `
+          <div class="no-print flex flex-wrap items-center justify-end gap-2 mb-6 pb-3 border-b border-dashed theme-border font-ui">
+            <span class="text-[11px] theme-muted mr-auto">Գլխի կառավարում.</span>
+            <button onclick="moveChapter(${idx}, -1)" ${idx === 0 ? 'disabled' : ''} 
+              class="px-2.5 py-1 rounded-lg text-xs border theme-border theme-card-tint hover:opacity-85 disabled:opacity-40 transition" title="Տեղափոխել վերև">
+              ▲ Վերև
+            </button>
+            <button onclick="moveChapter(${idx}, 1)" ${idx === computedChapters.length - 1 ? 'disabled' : ''} 
+              class="px-2.5 py-1 rounded-lg text-xs border theme-border theme-card-tint hover:opacity-85 disabled:opacity-40 transition" title="Տեղափոխել ներքև">
+              ▼ Ներքև
+            </button>
+            <button onclick="openChapterModal('${ch.id}')" 
+              class="px-3 py-1 rounded-lg text-xs font-medium bg-amber-700 hover:bg-amber-600 text-white transition">
+              <i class="fa-solid fa-pen-to-square mr-1"></i>Խմբագրել
+            </button>
+            <button onclick="askDeleteChapter('${ch.id}')" 
+              class="px-3 py-1 rounded-lg text-xs font-medium bg-rose-700 hover:bg-rose-600 text-white transition">
+              <i class="fa-solid fa-trash mr-1"></i>Ջնջել
+            </button>
+          </div>
+        ` : '';
+
+        const pageRangeLabel = ch.startPage === ch.endPage
+          ? `Էջ ${ch.startPage}`
+          : `Էջեր ${ch.startPage}–${ch.endPage}`;
+
+        return `
+          <article id="chapter-${ch.id}" class="book-page chapter-start rounded-2xl p-6 sm:p-12 md:p-16 scroll-mt-24">
+            ${authorChapterActions}
+
+            <header class="mb-8 text-center sm:text-left">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs uppercase tracking-[0.2em] theme-accent font-semibold mb-2">
+                <span>Գլուխ ${idx + 1}</span>
+                ${ch.region ? `<span class="theme-card-tint tracking-normal font-ui px-2.5 py-0.5 rounded-full">${escapeHTML(ch.region)}</span>` : ''}
+              </div>
+              <h3 class="text-2xl sm:text-3xl font-bold theme-ink leading-snug">
+                ${escapeHTML(ch.title)}
+              </h3>
+              ${authorMetaHTML}
+              <div class="w-16 h-[2px] theme-bg-accent opacity-60 mt-4 mx-auto sm:mx-0"></div>
+            </header>
+
+            <div class="chapter-body text-base sm:text-[17px] theme-ink">
+              ${paragraphs}
+            </div>
+
+            ${sourcesHTML}
+
+            <footer class="mt-12 pt-4 border-t theme-border flex items-center justify-between text-xs theme-muted font-ui">
+              <a href="#toc-section" class="no-print hover:opacity-80 transition inline-flex items-center gap-1 theme-accent">
+                <i class="fa-solid fa-arrow-up text-[10px]"></i>
+                <span>Բովանդակություն</span>
+              </a>
+              <span class="font-semibold">${pageRangeLabel}</span>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    // =========================================================================
+    // 5. ԳԱՂՏՆԻ ՄՈՒՏՔԻ ՄԵԽԱՆԻԶՄ (3x ՁԱԽ ՔԼԻՔ ՎԵՐՆԱԳՐԻՆ + "EEEmmm")
+    // =========================================================================
+    let secretArmed = false;
+    let secretKeyBuffer = '';
+    let secretTimer = null;
+    const SECRET_SEQUENCE = 'EEEmmm';
+
+    const titleEl = document.getElementById('main-book-title');
+
+    titleEl.addEventListener('click', (e) => {
+      if (e.button === 0 && e.detail === 3) {
+        secretArmed = true;
+        secretKeyBuffer = '';
+        clearTimeout(secretTimer);
+        secretTimer = setTimeout(() => {
+          secretArmed = false;
+          secretKeyBuffer = '';
+        }, 15000);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (!secretArmed) return;
+      if (e.key.length !== 1) return;
+
+      secretKeyBuffer += e.key;
+      if (secretKeyBuffer.length > SECRET_SEQUENCE.length) {
+        secretKeyBuffer = secretKeyBuffer.slice(-SECRET_SEQUENCE.length);
+      }
+
+      if (secretKeyBuffer === SECRET_SEQUENCE) {
+        secretArmed = false;
+        secretKeyBuffer = '';
+        clearTimeout(secretTimer);
+        openLoginModal();
+      }
+    });
+
+    function openLoginModal() {
+      if (isAuthorLoggedIn) {
+        showToast('Դուք արդեն մուտք եք գործել որպես հեղինակ։', 'info');
+        return;
+      }
+      document.getElementById('login-error').classList.add('hidden');
+      document.getElementById('login-form').reset();
+      document.getElementById('login-modal').classList.remove('hidden');
+      setTimeout(() => document.getElementById('login-username').focus(), 50);
+    }
+
+    function closeLoginModal() {
+      document.getElementById('login-modal').classList.add('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+
+      if (username === 'Emanuel' && password === 'EM2102') {
+        isAuthorLoggedIn = true;
+        sessionStorage.setItem(AUTH_SESSION_KEY, 'true');
+        closeLoginModal();
+        renderBook();
+        showToast('Բարի գալուստ, Emanuel։ Հեղինակի ռեժիմն ակտիվացված է։', 'success');
+      } else {
+        document.getElementById('login-error').classList.remove('hidden');
+      }
+    }
+
+    function logoutAuthor() {
+      isAuthorLoggedIn = false;
+      sessionStorage.removeItem(AUTH_SESSION_KEY);
+      renderBook();
+      showToast('Դուք դուրս եկաք հեղինակի ռեժիմից։', 'info');
+    }
+
+    // =========================================================================
+    // 6. ԳԼՈՒԽՆԵՐԻ ԵՎ ՆԱԽԱԲԱՆԻ ԱՎԵԼԱՑՈՒՄ, ԽՄԲԱԳՐՈՒՄ, ՋՆՋՈՒՄ ԵՎ ՎԵՐԱԴԱՍԱՎՈՐՈՒՄ
+    // =========================================================================
+    function openPrefaceModal() {
+      const modal = document.getElementById('preface-modal');
+      const input = document.getElementById('preface-content-input');
+      input.value = prefaceText;
+      modal.classList.remove('hidden');
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closePrefaceModal() {
+      document.getElementById('preface-modal').classList.add('hidden');
+    }
+
+    async function savePreface(e) {
+      e.preventDefault();
+      const val = document.getElementById('preface-content-input').value.trim();
+      if (!val) {
+        showToast('Նախաբանի տեքստը չի կարող դատարկ լինել։', 'error');
+        return;
+      }
+      prefaceText = val;
+      closePrefaceModal();
+      renderBook();
+      await saveState(false);
+      showToast('Գրքի նախաբանը հաջողությամբ պահպանվեց Online։', 'success');
+    }
+
+    function resetDefaultPreface() {
+      document.getElementById('preface-content-input').value = DEFAULT_PREFACE;
+      showToast('Տեղադրվեց սկզբնական նախաբանը։ Սեղմեք «Պահպանել»՝ հաստատելու համար։', 'info');
+    }
+
+    function openChapterModal(chapterId = null) {
+      const modal = document.getElementById('chapter-modal');
+      const modalTitle = document.getElementById('chapter-modal-title');
+      const idInput = document.getElementById('edit-chapter-id');
+      const titleInput = document.getElementById('chapter-title-input');
+      const regionInput = document.getElementById('chapter-region-input');
+      const studentInput = document.getElementById('chapter-student-input');
+      const reviewerInput = document.getElementById('chapter-reviewer-input');
+      const contentInput = document.getElementById('chapter-content-input');
+      const sourcesInput = document.getElementById('chapter-sources-input');
+
+      if (chapterId) {
+        const ch = chapters.find(c => c.id === chapterId);
+        if (!ch) return;
+        modalTitle.textContent = 'Խմբագրել գլուխը';
+        idInput.value = ch.id;
+        titleInput.value = ch.title;
+        regionInput.value = ch.region || '';
+        studentInput.value = ch.student || '';
+        reviewerInput.value = ch.reviewer || '';
+        contentInput.value = ch.content;
+        sourcesInput.value = ch.sources || '';
+      } else {
+        modalTitle.textContent = 'Ավելացնել նոր գլուխ';
+        idInput.value = '';
+        titleInput.value = '';
+        regionInput.value = '';
+        studentInput.value = '';
+        reviewerInput.value = '';
+        contentInput.value = '';
+        sourcesInput.value = '';
+      }
+
+      modal.classList.remove('hidden');
+      setTimeout(() => titleInput.focus(), 50);
+    }
+
+    function closeChapterModal() {
+      document.getElementById('chapter-modal').classList.add('hidden');
+    }
+
+    async function saveChapter(e) {
+      e.preventDefault();
+      const id = document.getElementById('edit-chapter-id').value;
+      const title = document.getElementById('chapter-title-input').value.trim();
+      const region = document.getElementById('chapter-region-input').value.trim();
+      const student = document.getElementById('chapter-student-input').value.trim();
+      const reviewer = document.getElementById('chapter-reviewer-input').value.trim();
+      const rawContent = document.getElementById('chapter-content-input').value;
+      const sources = document.getElementById('chapter-sources-input').value.trim();
+
+      const cleanedContent = stripEmbeddedTOC(rawContent);
+      const tocWasStripped = cleanedContent.length < rawContent.trim().length - 10;
+
+      if (!title || !student || !cleanedContent) {
+        showToast('Խնդրում ենք լրացնել վերնագիրը, սովորողի տվյալները և հիմնական տեքստը։', 'error');
+        return;
+      }
+
+      if (id) {
+        const index = chapters.findIndex(c => c.id === id);
+        if (index !== -1) {
+          chapters[index] = {
+            ...chapters[index],
+            title,
+            region,
+            student,
+            reviewer,
+            content: cleanedContent,
+            sources
+          };
+        }
+        showToast(
+          tocWasStripped
+            ? 'Գլուխը թարմացվեց Online, և ավելորդ բաժինները հեռացվեցին։'
+            : 'Գլուխը հաջողությամբ թարմացվեց և պահպանվեց Online։',
+          'success'
+        );
+      } else {
+        const newChapter = {
+          id: 'ch-' + Date.now(),
+          title,
+          region,
+          student,
+          reviewer,
+          content: cleanedContent,
+          sources
+        };
+        chapters.push(newChapter);
+        showToast(
+          tocWasStripped
+            ? 'Նոր գլուխն ավելացվեց Online (ավելորդ բաժինները հեռացվեցին ավտոմատ)։'
+            : 'Նոր գլուխը հաջողությամբ ավելացվեց և պահպանվեց Online։',
+          'success'
+        );
+      }
+
+      closeChapterModal();
+      renderBook();
+      await saveState(false);
+    }
+
+    async function moveChapter(index, direction) {
+      const targetIndex = index + direction;
+      if (targetIndex < 0 || targetIndex >= chapters.length) return;
+
+      const temp = chapters[index];
+      chapters[index] = chapters[targetIndex];
+      chapters[targetIndex] = temp;
+
+      renderBook();
+      await saveState(false);
+      showToast('Գլուխների հաջորդականությունը և էջերի համարները թարմացվեցին Online։', 'info');
+    }
+
+    function askDeleteChapter(id) {
+      const ch = chapters.find(c => c.id === id);
+      if (!ch) return;
+      chapterToDeleteId = id;
+      document.getElementById('delete-modal-text').textContent =
+        `Վստա՞հ եք, որ ցանկանում եք ջնջել «${ch.title}» գլուխը։`;
+      document.getElementById('delete-modal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+      chapterToDeleteId = null;
+      document.getElementById('delete-modal').classList.add('hidden');
+    }
+
+    document.getElementById('confirm-delete-btn').addEventListener('click', async () => {
+      if (!chapterToDeleteId) return;
+      chapters = chapters.filter(c => c.id !== chapterToDeleteId);
+      closeDeleteModal();
+      renderBook();
+      await saveState(false);
+      showToast('Գլուխը հեռացվեց գրքից և թարմացվեց Online։', 'info');
+    });
+
+    function syncToFirebase() {
+      saveState(true);
+    }
+
+    // =========================================================================
+    // 7. ԳՐՔԻ ԱՐՏԱՀԱՆՈՒՄ ԱՌԱՆՁԻՆ HTML ՖԱՅԼՈՎ (EXPORT STANDALONE HTML)
+    // =========================================================================
+    function exportBookHTML() {
+      const docClone = document.documentElement.cloneNode(true);
+      const toolbarClone = docClone.querySelector('#author-toolbar');
+      if (toolbarClone) toolbarClone.classList.add('hidden');
+      const hintClone = docClone.querySelector('#toc-author-hint');
+      if (hintClone) hintClone.classList.add('hidden');
+      const prefaceBarClone = docClone.querySelector('#preface-author-bar');
+      if (prefaceBarClone) prefaceBarClone.classList.add('hidden');
+
+      let htmlContent = '<!DOCTYPE html>\n' + docClone.outerHTML;
+      const serializedChapters = JSON.stringify(chapters, null, 2);
+      const serializedPreface = JSON.stringify(prefaceText);
+
+      htmlContent = htmlContent.replace(
+        /const DEFAULT_PREFACE = `[\s\S]*?`;/,
+        `const DEFAULT_PREFACE = ${serializedPreface};`
+      );
+      htmlContent = htmlContent.replace(
+        /const DEFAULT_CHAPTERS = \[[\s\S]*?\];/,
+        `const DEFAULT_CHAPTERS = ${serializedChapters};`
+      );
+
+      const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'Ashxarhy_mer_tesankyunic.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Գիրքը ներբեռնվեց որպես պատրաստի HTML ֆայլ։', 'success');
+    }
+
+    // =========================================================================
+    // 8. ԾԱՆՈՒՑՈՒՄՆԵՐ (TOAST NOTIFICATIONS)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const styles = {
+        success: 'bg-emerald-900 text-emerald-50 border-emerald-700',
+        error: 'bg-rose-900 text-rose-50 border-rose-700',
+        info: 'bg-stone-900 text-stone-100 border-amber-700/60'
+      };
+
+      const icons = {
+        success: 'fa-circle-check text-emerald-400',
+        error: 'fa-circle-exclamation text-rose-400',
+        info: 'fa-circle-info text-amber-400'
+      };
+
+      toast.className = `${styles[type] || styles.info} border px-4 py-3 rounded-xl shadow-xl text-xs sm:text-sm flex items-center gap-2.5 max-w-sm transition-all duration-300 transform translate-y-2 opacity-0`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span>${escapeHTML(message)}</span>`;
+
+      container.appendChild(toast);
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+      }, 3800);
+    }
+
+    // =========================================================================
+    // 9. ԳԼՈԲԱԼ ՖՈՒՆԿՑԻԱՆԵՐԻ ԿՑՈՒՄ WINDOW-ԻՆ (MODULE SCOPE-Ի ՀԱՄԱՐ)
+    // =========================================================================
+    window.setBookTheme = setBookTheme;
+    window.openChapterModal = openChapterModal;
+    window.closeChapterModal = closeChapterModal;
+    window.saveChapter = saveChapter;
+    window.moveChapter = moveChapter;
+    window.askDeleteChapter = askDeleteChapter;
+    window.closeDeleteModal = closeDeleteModal;
+    window.openPrefaceModal = openPrefaceModal;
+    window.closePrefaceModal = closePrefaceModal;
+    window.savePreface = savePreface;
+    window.resetDefaultPreface = resetDefaultPreface;
+    window.openLoginModal = openLoginModal;
+    window.closeLoginModal = closeLoginModal;
+    window.handleLogin = handleLogin;
+    window.logoutAuthor = logoutAuthor;
+    window.exportBookHTML = exportBookHTML;
+    window.syncToFirebase = syncToFirebase;
+
+    // Մեկնարկ
+    window.addEventListener('DOMContentLoaded', () => {
+      loadLocalState();
+      renderBook();
+      initFirebaseSync();
+    });
+  </script>
+</body>
+</html>
