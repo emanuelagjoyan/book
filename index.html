@@ -9,7 +9,7 @@
   <!-- Google Fonts: Noto Serif Armenian & Noto Sans Armenian -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700&family=Noto+Serif+Armenian:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -18,6 +18,7 @@
       --paper-bg: #FAF7F0;
       --desk-bg: #E6E0D4;
       --ink-color: #1F1D1A;
+      --heading-ink: #0F0D0B;
       --muted-ink: #5C554B;
       --accent-color: #8C6239;
       --border-soft: #DCD3C1;
@@ -34,6 +35,7 @@
       --paper-bg: #F4F7FA;
       --desk-bg: #DCE4EC;
       --ink-color: #132235;
+      --heading-ink: #08121E;
       --muted-ink: #4A607A;
       --accent-color: #1E4E79;
       --border-soft: #C5D3E0;
@@ -50,6 +52,7 @@
       --paper-bg: #FFFFFF;
       --desk-bg: #ECEEF2;
       --ink-color: #111827;
+      --heading-ink: #030712;
       --muted-ink: #4B5563;
       --accent-color: #374151;
       --border-soft: #E5E7EB;
@@ -66,6 +69,7 @@
       --paper-bg: #1C1917;
       --desk-bg: #110F0E;
       --ink-color: #E7E0D4;
+      --heading-ink: #FFFBEB;
       --muted-ink: #A89F91;
       --accent-color: #D4A359;
       --border-soft: #332D29;
@@ -119,6 +123,7 @@
 
     /* Թեմատիկ օգնական դասեր */
     .theme-ink { color: var(--ink-color); }
+    .theme-heading-ink { color: var(--heading-ink); }
     .theme-muted { color: var(--muted-ink); }
     .theme-accent { color: var(--accent-color); }
     .theme-bg-accent { background-color: var(--accent-color); }
@@ -143,11 +148,28 @@
       break-before: page;
     }
 
-    /* Պարբերությունների հասարակ, գեղեցիկ ձևավորում՝ առանց մեծացված սկզբնատառի */
+    /* Պարբերությունների ձևավորում */
     .chapter-body p {
       text-indent: 1.8em;
       margin-bottom: 1.15em;
       text-align: justify;
+    }
+
+    /* Ներքին գլուխների, ներածության և եզրակացության ընդգծված ձևավորում */
+    .chapter-body h4.section-subheading {
+      text-indent: 0;
+      text-align: left;
+      font-size: 1.22em;
+      font-weight: 800;
+      color: var(--heading-ink);
+      margin-top: 1.75em;
+      margin-bottom: 0.75em;
+      line-height: 1.45;
+      letter-spacing: -0.01em;
+    }
+
+    .chapter-body h4.section-subheading:first-child {
+      margin-top: 0.25em;
     }
 
     /* Ակտիվ հղումներ աղբյուրներում */
@@ -307,7 +329,7 @@
 
         <div class="my-12">
           <!-- Գաղտնի մուտքի տրիգերը կցված է այս վերնագրին (3x ձախ քլիք + EEEmmm) -->
-          <h1 id="main-book-title" class="text-3xl sm:text-5xl md:text-6xl font-bold theme-ink leading-tight tracking-tight mb-6">
+          <h1 id="main-book-title" class="text-3xl sm:text-5xl md:text-6xl font-bold theme-heading-ink leading-tight tracking-tight mb-6">
             Աշխարհը մեր տեսանկյունից
           </h1>
           <p class="text-base sm:text-xl theme-muted max-w-xl mx-auto italic leading-relaxed">
@@ -344,7 +366,7 @@
 
       <header class="mb-8 text-center sm:text-left">
         <span class="text-xs uppercase tracking-[0.2em] theme-accent font-ui font-semibold">Մուտք</span>
-        <h2 class="text-2xl sm:text-3xl font-bold theme-ink mt-1">Նախաբան</h2>
+        <h2 class="text-2xl sm:text-3xl font-extrabold theme-heading-ink mt-1">Նախաբան</h2>
         <div class="w-16 h-[2px] theme-bg-accent opacity-60 mt-4 mx-auto sm:mx-0"></div>
       </header>
 
@@ -371,7 +393,7 @@
       <div class="border-b-2 theme-border pb-4 mb-8 flex flex-wrap items-end justify-between gap-2">
         <div>
           <span class="text-xs uppercase tracking-widest theme-accent font-ui font-semibold">Ուղեցույց</span>
-          <h2 class="text-2xl sm:text-3xl font-bold theme-ink mt-1">Բովանդակություն</h2>
+          <h2 class="text-2xl sm:text-3xl font-extrabold theme-heading-ink mt-1">Բովանդակություն</h2>
         </div>
         <span id="toc-count-badge" class="text-xs font-ui theme-card-tint px-3 py-1 rounded-full">
           0 գլուխ
@@ -557,7 +579,7 @@
           <div class="flex items-center justify-between mb-1.5">
             <label class="block text-xs font-semibold text-stone-700">Հետազոտական նյութի տեքստ *</label>
             <span class="text-[11px] text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">
-              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Բովանդակության և տիտղոսային էջերը կմաքրվեն ավտոմատ
+              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Գլուխները, ներածությունն ու եզրակացությունը կընդգծվեն ավտոմատ
             </span>
           </div>
           <textarea id="chapter-content-input" rows="9" required
@@ -634,9 +656,15 @@
         region: 'Կենտրոնական Եվրոպա',
         student: 'Արեն Կարսեցյան',
         reviewer: 'Աննա Օհանյան',
-        content: `Շվեյցարիան Եվրոպայի սրտում գտնվող պետություն է, որի պատմական և քաղաքական ինքնության առանցքը դարեր շարունակ եղել է զինված չեզոքության քաղաքականությունը։ Այն պաշտոնապես ամրագրվել է 1815 թվականի Վիեննայի վեհաժողովում և դարձել երկրի կայունության ու միջազգային հեղինակության կարևորագույն հիմքերից մեկը։
+        content: `Ներածություն
 
-Սակայն չեզոքությունը երբեք չի նշանակել պասիվություն կամ մեկուսացում։ Ընդհակառակը՝ այն պահանջել է հզոր պաշտպանական համակարգ, ճկուն դիվանագիտություն և տնտեսական ինքնաբավություն։ Աշխարհամարտերի տարիներին Շվեյցարիան ստիպված էր հավասարակշռել իր հարաբերությունները հակամարտող կողմերի միջև՝ վճարելով թե՛ տնտեսական, թե՛ բարոյական բարդ փոխզիջումների գինը։
+Շվեյցարիան Եվրոպայի սրտում գտնվող պետություն է, որի պատմական և քաղաքական ինքնության առանցքը դարեր շարունակ եղել է զինված չեզոքության քաղաքականությունը։ Այն պաշտոնապես ամրագրվել է 1815 թվականի Վիեննայի վեհաժողովում և դարձել երկրի կայունության ու միջազգային հեղինակության կարևորագույն հիմքերից մեկը։
+
+Գլուխ 1. Չեզոքության պատմական ձևավորումը և զարգացումը
+
+Չեզոքությունը երբեք չի նշանակել պասիվություն կամ մեկուսացում։ Ընդհակառակը՝ այն պահանջել է հզոր պաշտպանական համակարգ, ճկուն դիվանագիտություն և տնտեսական ինքնաբավություն։ Աշխարհամարտերի տարիներին Շվեյցարիան ստիպված էր հավասարակշռել իր հարաբերությունները հակամարտող կողմերի միջև՝ վճարելով թե՛ տնտեսական, թե՛ բարոյական բարդ փոխզիջումների գինը։
+
+Եզրակացություն
 
 Ժամանակակից աշխարհում Շվեյցարիան շարունակում է մնալ միջազգային բանակցությունների, հումանիտար կազմակերպությունների և ֆինանսական կայունության կենտրոն՝ միաժամանակ վերաիմաստավորելով չեզոքության սահմանները նոր գլոբալ մարտահրավերների պայմաններում։`,
         sources: `Շվեյցարիայի Համադաշնության պաշտոնական պորտալ - https://www.admin.ch
@@ -879,8 +907,35 @@
     }
 
     // =========================================================================
-    // 2. ՆԵՐԴՐՎԱԾ «ԲՈՎԱՆԴԱԿՈՒԹՅՈՒՆ» ԵՎ ՏԻՏՂՈՍԱՅԻՆ ԷՋԻ ԱՎՏՈՄԱՏ ՄԱՔՐՈՒՄ
+    // 2. ՀՌՈՄԵԱԿԱՆ ԹՎԵՐԻ ՓՈԽԱՐԻՆՈՒՄ ԼԱՏԻՆԱԿԱՆ/ԱՐԱԲԱԿԱՆ ԹՎԵՐՈՎ ԵՎ ՏԵՔՍՏԻ ՄԱՔՐՈՒՄ
     // =========================================================================
+    function romanToArabic(romanStr) {
+      if (!romanStr) return '';
+      const map = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
+      const upper = romanStr.toUpperCase();
+      let total = 0;
+      for (let i = 0; i < upper.length; i++) {
+        const curr = map[upper[i]];
+        const next = map[upper[i + 1]];
+        if (!curr) return romanStr;
+        if (next && curr < next) {
+          total -= curr;
+        } else {
+          total += curr;
+        }
+      }
+      return total > 0 ? String(total) : romanStr;
+    }
+
+    // «Գլուխ» բառից հետո հռոմեական թվերը փոխարինում է սովորական թվերով (օրինակ՝ Գլուխ II -> Գլուխ 2)
+    function convertChapterRomanNumbers(text) {
+      if (!text) return '';
+      return text.replace(/(Գլուխ|գլուխ)\s+([IVXLCDM]+)(?=\s*[\.\:\-–—\)\s]|$)/gi, (match, word, roman) => {
+        const arabic = romanToArabic(roman);
+        return `${word} ${arabic}`;
+      });
+    }
+
     function stripEmbeddedTOC(rawText) {
       if (!rawText) return '';
 
@@ -892,7 +947,7 @@
         const trimmed = line.trim();
         if (!trimmed) return false;
         const hasDotsAndPage = /(\.{3,}|…+|\s{4,})\s*\d+\s*$/.test(trimmed);
-        const isShortNumberedPageLine = trimmed.length < 95 && /^(Գլուխ\s*\d+|Մաս\s*\d+|\d+[\.\)])\s+.+\s+\d+\s*$/i.test(trimmed);
+        const isShortNumberedPageLine = trimmed.length < 95 && /^(Գլուխ\s*(\d+|[IVXLCDM]+)|Մաս\s*(\d+|[IVXLCDM]+)|\d+[\.\)])\s+.+\s+\d+\s*$/i.test(trimmed);
         return hasDotsAndPage || isShortNumberedPageLine;
       };
 
@@ -938,11 +993,11 @@
         cleanedLines.push(line);
       }
 
-      return cleanedLines.join('\n').trim();
+      return convertChapterRomanNumbers(cleanedLines.join('\n').trim());
     }
 
     // =========================================================================
-    // 3. ՀՂՈՒՄՆԵՐԻ ԱՎՏՈՄԱՏ ԱԿՏԻՎԱՑՈՒՄ (AUTO-LINKIFY URLs)
+    // 3. ՀՂՈՒՄՆԵՐԻ ԱՎՏՈՄԱՏ ԱԿՏԻՎԱՑՈՒՄ ԵՎ ՆԵՐՔԻՆ ԳԼՈՒԽՆԵՐԻ / ԵԶՐԱԿԱՑՈՒԹՅԱՆ ՁԵՎԱՎՈՐՈՒՄ
     // =========================================================================
     function escapeHTML(str) {
       return String(str)
@@ -959,6 +1014,43 @@
       return escaped.replace(urlRegex, (url) => {
         return `<a href="${url}" target="_blank" rel="noopener noreferrer" class="source-link">${url} <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-75"></i></a>`;
       });
+    }
+
+    // Ստուգում է՝ արդյոք պարբերությունը ներքին գլուխ է, ներածություն, թե եզրակացություն
+    function isSectionHeadingParagraph(line) {
+      const t = line.trim();
+      if (!t || t.length > 130) return false;
+
+      // Առանձին տողով գրված Ներածություն, Եզրակացություն, Ամփոփում կամ Գլուխ X
+      if (/^(ներածություն|նախաբան|եզրակացություն|եզրակացություններ|ամփոփում|վերջաբան)\s*[\.\:]?$/i.test(t)) {
+        return true;
+      }
+
+      if (/^(գլուխ|ենթագլուխ|բաժին|մաս)\s+(\d+|[IVXLCDM]+)(\s*[\.\:\-–—]\s*.*)?$/i.test(t)) {
+        return true;
+      }
+
+      // Թվակիր ենթավերնագրեր (օրինակ՝ «1. Պատմական ակնարկ» կամ «2.1 Տնտեսությունը»), որոնք չեն ավարտվում սովորական նախադասության կետով
+      if (/^\d+(\.\d+)*[\.\)]\s+[^\.\!\?]+$/.test(t) && t.length < 95) {
+        return true;
+      }
+
+      return false;
+    }
+
+    function renderFormattedParagraphs(rawContent) {
+      const normalized = convertChapterRomanNumbers(rawContent || '');
+      return normalized
+        .split(/\n+/)
+        .map(p => p.trim())
+        .filter(Boolean)
+        .map(p => {
+          if (isSectionHeadingParagraph(p)) {
+            return `<h4 class="section-subheading">${formatTextWithActiveLinks(p)}</h4>`;
+          }
+          return `<p>${formatTextWithActiveLinks(p)}</p>`;
+        })
+        .join('');
     }
 
     // =========================================================================
@@ -1002,12 +1094,7 @@
         prefaceAuthorBar.classList.add('hidden');
       }
 
-      prefaceBodyEl.innerHTML = (prefaceText || DEFAULT_PREFACE)
-        .split(/\n+/)
-        .map(p => p.trim())
-        .filter(Boolean)
-        .map(p => `<p>${formatTextWithActiveLinks(p)}</p>`)
-        .join('');
+      prefaceBodyEl.innerHTML = renderFormattedParagraphs(prefaceText || DEFAULT_PREFACE);
 
       tocCountBadge.textContent = `${computedChapters.length} գլուխ`;
 
@@ -1015,7 +1102,7 @@
         <div class="group theme-toc-row flex items-baseline justify-between gap-2 py-1.5 rounded-lg px-2 -mx-2 transition border-b border-dashed theme-border pb-2.5 mb-1">
           <div class="flex items-baseline gap-2 min-w-0">
             <span class="text-xs sm:text-sm font-bold theme-accent shrink-0"><i class="fa-solid fa-feather-pointed text-xs mr-1"></i></span>
-            <a href="#preface-section" class="text-sm sm:text-base font-semibold theme-ink group-hover:opacity-80 transition truncate">
+            <a href="#preface-section" class="text-sm sm:text-base font-bold theme-heading-ink group-hover:opacity-80 transition truncate">
               Նախաբան
             </a>
           </div>
@@ -1036,6 +1123,7 @@
         tocListEl.innerHTML = prefaceTocItem + computedChapters.map((ch, idx) => {
           const isFirst = idx === 0;
           const isLast = idx === computedChapters.length - 1;
+          const cleanTitle = convertChapterRomanNumbers(ch.title);
 
           const reorderControls = isAuthorLoggedIn ? `
             <div class="no-print inline-flex items-center gap-1 mr-2 theme-card-tint px-1.5 py-0.5 rounded-lg border theme-border font-ui">
@@ -1058,9 +1146,9 @@
             <div class="group theme-toc-row flex items-baseline justify-between gap-2 py-1.5 rounded-lg px-2 -mx-2 transition">
               <div class="flex items-baseline gap-2 min-w-0">
                 ${reorderControls}
-                <span class="text-xs sm:text-sm font-bold theme-accent shrink-0">Գլուխ ${idx + 1}.</span>
-                <a href="#chapter-${ch.id}" class="text-sm sm:text-base font-medium theme-ink group-hover:opacity-80 transition truncate">
-                  ${escapeHTML(ch.title)}${studentLabel}
+                <span class="text-xs sm:text-sm font-extrabold theme-accent shrink-0">Գլուխ ${idx + 1}.</span>
+                <a href="#chapter-${ch.id}" class="text-sm sm:text-base font-semibold theme-heading-ink group-hover:opacity-80 transition truncate">
+                  ${escapeHTML(cleanTitle)}${studentLabel}
                 </a>
               </div>
               <span class="toc-dots hidden sm:block"></span>
@@ -1073,12 +1161,8 @@
       }
 
       chaptersContainer.innerHTML = computedChapters.map((ch, idx) => {
-        const paragraphs = (ch.content || '')
-          .split(/\n+/)
-          .map(p => p.trim())
-          .filter(Boolean)
-          .map(p => `<p>${formatTextWithActiveLinks(p)}</p>`)
-          .join('');
+        const cleanTitle = convertChapterRomanNumbers(ch.title);
+        const paragraphs = renderFormattedParagraphs(ch.content || '');
 
         const sourceLines = (ch.sources || '')
           .split(/\n+/)
@@ -1152,12 +1236,12 @@
             ${authorChapterActions}
 
             <header class="mb-8 text-center sm:text-left">
-              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 text-xs uppercase tracking-[0.2em] theme-accent font-semibold mb-2">
+              <div class="flex flex-wrap items-center justify-center sm:justify-between gap-2 text-sm uppercase tracking-[0.18em] theme-accent font-extrabold mb-2">
                 <span>Գլուխ ${idx + 1}</span>
-                ${ch.region ? `<span class="theme-card-tint tracking-normal font-ui px-2.5 py-0.5 rounded-full">${escapeHTML(ch.region)}</span>` : ''}
+                ${ch.region ? `<span class="theme-card-tint text-xs tracking-normal font-semibold font-ui px-2.5 py-0.5 rounded-full">${escapeHTML(ch.region)}</span>` : ''}
               </div>
-              <h3 class="text-2xl sm:text-3xl font-bold theme-ink leading-snug">
-                ${escapeHTML(ch.title)}
+              <h3 class="text-2xl sm:text-3xl md:text-[34px] font-extrabold theme-heading-ink leading-snug">
+                ${escapeHTML(cleanTitle)}
               </h3>
               ${authorMetaHTML}
               <div class="w-16 h-[2px] theme-bg-accent opacity-60 mt-4 mx-auto sm:mx-0"></div>
@@ -1280,7 +1364,7 @@
         showToast('Նախաբանի տեքստը չի կարող դատարկ լինել։', 'error');
         return;
       }
-      prefaceText = val;
+      prefaceText = convertChapterRomanNumbers(val);
       closePrefaceModal();
       renderBook();
       await saveState(false);
@@ -1336,7 +1420,7 @@
     async function saveChapter(e) {
       e.preventDefault();
       const id = document.getElementById('edit-chapter-id').value;
-      const title = document.getElementById('chapter-title-input').value.trim();
+      const title = convertChapterRomanNumbers(document.getElementById('chapter-title-input').value.trim());
       const region = document.getElementById('chapter-region-input').value.trim();
       const student = document.getElementById('chapter-student-input').value.trim();
       const reviewer = document.getElementById('chapter-reviewer-input').value.trim();
