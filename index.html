@@ -9,7 +9,7 @@
   <!-- Google Fonts: Noto Serif Armenian & Noto Sans Armenian -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&family=Noto+Serif+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800;900&family=Noto+Serif+Armenian:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
@@ -18,7 +18,7 @@
       --paper-bg: #FAF7F0;
       --desk-bg: #E6E0D4;
       --ink-color: #1F1D1A;
-      --heading-ink: #0F0D0B;
+      --heading-ink: #080706;
       --muted-ink: #5C554B;
       --accent-color: #8C6239;
       --border-soft: #DCD3C1;
@@ -35,7 +35,7 @@
       --paper-bg: #F4F7FA;
       --desk-bg: #DCE4EC;
       --ink-color: #132235;
-      --heading-ink: #08121E;
+      --heading-ink: #040B14;
       --muted-ink: #4A607A;
       --accent-color: #1E4E79;
       --border-soft: #C5D3E0;
@@ -52,7 +52,7 @@
       --paper-bg: #FFFFFF;
       --desk-bg: #ECEEF2;
       --ink-color: #111827;
-      --heading-ink: #030712;
+      --heading-ink: #000000;
       --muted-ink: #4B5563;
       --accent-color: #374151;
       --border-soft: #E5E7EB;
@@ -69,7 +69,7 @@
       --paper-bg: #1C1917;
       --desk-bg: #110F0E;
       --ink-color: #E7E0D4;
-      --heading-ink: #FFFBEB;
+      --heading-ink: #FFFFFF;
       --muted-ink: #A89F91;
       --accent-color: #D4A359;
       --border-soft: #332D29;
@@ -155,16 +155,16 @@
       text-align: justify;
     }
 
-    /* Ներքին գլուխների, ներածության և եզրակացության ընդգծված ձևավորում */
+    /* Ներքին գլուխների, ներածության և եզրակացության ընդգծված, ավելի մեծ ու մուգ ձևավորում */
     .chapter-body h4.section-subheading {
       text-indent: 0;
       text-align: left;
-      font-size: 1.22em;
+      font-size: 1.28em;
       font-weight: 800;
       color: var(--heading-ink);
-      margin-top: 1.75em;
+      margin-top: 1.8em;
       margin-bottom: 0.75em;
-      line-height: 1.45;
+      line-height: 1.4;
       letter-spacing: -0.01em;
     }
 
@@ -576,15 +576,26 @@
         </div>
 
         <div>
-          <div class="flex items-center justify-between mb-1.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
             <label class="block text-xs font-semibold text-stone-700">Հետազոտական նյութի տեքստ *</label>
-            <span class="text-[11px] text-amber-800 bg-amber-100/80 px-2 py-0.5 rounded-md">
-              <i class="fa-solid fa-wand-magic-sparkles mr-1"></i>Գլուխները, ներածությունն ու եզրակացությունը կընդգծվեն ավտոմատ
-            </span>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" onclick="markSelectedLineAsSubheading()"
+                class="inline-flex items-center gap-1 text-[11px] font-semibold text-stone-800 bg-amber-200/80 hover:bg-amber-300/90 border border-amber-400/70 px-2.5 py-1 rounded-lg transition"
+                title="Նշեք տողը կամ դրեք կուրսորը տողի վրա և սեղմեք՝ այն առանձին մեծ ու մուգ ենթագլուխ դարձնելու համար">
+                <i class="fa-solid fa-heading text-amber-900"></i>
+                <span>Դարձնել առանձին գլուխ / ենթավերնագիր</span>
+              </button>
+              <button type="button" onclick="insertNewSubheadingTemplate()"
+                class="inline-flex items-center gap-1 text-[11px] font-medium text-stone-700 bg-stone-200/80 hover:bg-stone-300/80 px-2.5 py-1 rounded-lg transition"
+                title="Ավելացնել նոր ենթագլխի դատարկ տող">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+                <span>Նոր ենթագլուխ</span>
+              </button>
+            </div>
           </div>
           <textarea id="chapter-content-input" rows="9" required
             class="w-full px-3.5 py-3 rounded-xl bg-white border border-stone-300 text-stone-900 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-amber-600"
-            placeholder="Տեղադրեք կամ գրեք հետազոտական տեքստն այստեղ... Ամեն պարբերություն բաժանեք նոր տողով։"></textarea>
+            placeholder="Տեղադրեք կամ գրեք հետազոտական տեքստն այստեղ... Ամեն պարբերություն բաժանեք նոր տողով։ Ցանկացած տող ձեռքով առանձին գլուխ դարձնելու համար դրեք տողի սկզբում ## կամ սեղմեք վերևի կոճակը։"></textarea>
         </div>
 
         <div>
@@ -628,7 +639,6 @@
 
     const app = initializeApp(firebaseConfig);
     const db = getDatabase(app);
-    // Առանձին ուղի գրքի համար, որպեսզի չխանգարի schedules/ տվյալներին
     const BOOK_DB_PATH = 'books/ashxarhy_mer_tesankyunic';
 
     // =========================================================================
@@ -907,12 +917,18 @@
     }
 
     // =========================================================================
-    // 2. ՀՌՈՄԵԱԿԱՆ ԹՎԵՐԻ ՓՈԽԱՐԻՆՈՒՄ ԼԱՏԻՆԱԿԱՆ/ԱՐԱԲԱԿԱՆ ԹՎԵՐՈՎ ԵՎ ՏԵՔՍՏԻ ՄԱՔՐՈՒՄ
+    // 2. ՀՌՈՄԵԱԿԱՆ ԹՎԵՐԻ ՓՈԽԱՐԻՆՈՒՄ ԱՐԱԲԱԿԱՆ/ԼԱՏԻՆԱԿԱՆ ԹՎԵՐՈՎ ԵՎ ՏԵՔՍՏԻ ՄԱՔՐՈՒՄ
     // =========================================================================
     function romanToArabic(romanStr) {
       if (!romanStr) return '';
-      const map = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
       const upper = romanStr.toUpperCase();
+
+      // Ստուգում ենք՝ արդյոք վավեր լատինատառ հռոմեական թիվ է
+      if (!/^M{0,4}(CM|CD|D?C{0,3})(XC|XL|L?X{0,3})(IX|IV|V?I{0,3})$/.test(upper)) {
+        return romanStr;
+      }
+
+      const map = { I: 1, V: 5, X: 10, L: 50, C: 100, D: 500, M: 1000 };
       let total = 0;
       for (let i = 0; i < upper.length; i++) {
         const curr = map[upper[i]];
@@ -927,13 +943,32 @@
       return total > 0 ? String(total) : romanStr;
     }
 
-    // «Գլուխ» բառից հետո հռոմեական թվերը փոխարինում է սովորական թվերով (օրինակ՝ Գլուխ II -> Գլուխ 2)
+    // Բոլոր տեղերում՝ «Գլուխ», «Ենթագլուխ», «Բաժին», «Մաս» բառերից հետո հռոմեական թվերը փոխարինում է սովորական թվերով
     function convertChapterRomanNumbers(text) {
       if (!text) return '';
-      return text.replace(/(Գլուխ|գլուխ)\s+([IVXLCDM]+)(?=\s*[\.\:\-–—\)\s]|$)/gi, (match, word, roman) => {
-        const arabic = romanToArabic(roman);
-        return `${word} ${arabic}`;
-      });
+      let res = text;
+
+      // 1. «Գլուխ III», «Գլուխ 1.II», «ԳԼՈՒԽ IV.», «Մաս II» և այլն (առանց \p{L}՝ բոլոր բրաուզերների համատեղելիության համար)
+      res = res.replace(
+        /(^|[^Ա-Ֆա-ֆA-Za-z0-9_])(Գլուխ|Ենթագլուխ|Բաժին|Մաս)\s*(?:(\d+)\s*[\.\-\/]\s*)?([IVXLCDM]+)(?=$|[^Ա-Ֆա-ֆA-Za-z0-9_])/gi,
+        function (match, prefix, word, subNum, roman) {
+          const arabic = romanToArabic(roman);
+          if (arabic === roman) return match;
+          return subNum ? `${prefix}${word} ${subNum}.${arabic}` : `${prefix}${word} ${arabic}`;
+        }
+      );
+
+      // 2. Տողի սկզբում կանգնած հռոմեական համարակալում (օրինակ՝ «III. Պատմական ակնարկ» կամ «## II. Տնտեսությունը»)
+      res = res.replace(
+        /(^|\n)(\s*(?:#{1,3}\s*)?)([IVXLCDM]+)(\s*[\.\)\-–—]\s+[^\n]+)/g,
+        function (match, lineStart, hashes, roman, rest) {
+          const arabic = romanToArabic(roman);
+          if (arabic === roman) return match;
+          return `${lineStart}${hashes}${arabic}${rest}`;
+        }
+      );
+
+      return res;
     }
 
     function stripEmbeddedTOC(rawText) {
@@ -951,7 +986,6 @@
         return hasDotsAndPage || isShortNumberedPageLine;
       };
 
-      // Կրկնվող տիտղոսային տողերի հայտնաբերում (կրթահամալիր, ղեկավար, ուս. տարի և այլն)
       const isTitleBoilerplateLine = (line) => {
         const t = line.trim();
         if (!t) return false;
@@ -966,7 +1000,6 @@
         const line = lines[i];
         const trimmed = line.trim();
 
-        // Մաքրում ենք սկզբում պատահաբար մնացած տիտղոսային կրկնվող տողերը
         if (cleanedLines.length < 6 && isTitleBoilerplateLine(trimmed)) {
           continue;
         }
@@ -997,7 +1030,7 @@
     }
 
     // =========================================================================
-    // 3. ՀՂՈՒՄՆԵՐԻ ԱՎՏՈՄԱՏ ԱԿՏԻՎԱՑՈՒՄ ԵՎ ՆԵՐՔԻՆ ԳԼՈՒԽՆԵՐԻ / ԵԶՐԱԿԱՑՈՒԹՅԱՆ ՁԵՎԱՎՈՐՈՒՄ
+    // 3. ՀՂՈՒՄՆԵՐԻ ԱԿՏԻՎԱՑՈՒՄ ԵՎ ԳԼՈՒԽՆԵՐԻ / ՆԵՐԱԾՈՒԹՅԱՆ / ԵԶՐԱԿԱՑՈՒԹՅԱՆ ՁԵՎԱՎՈՐՈՒՄ
     // =========================================================================
     function escapeHTML(str) {
       return String(str)
@@ -1016,22 +1049,49 @@
       });
     }
 
+    // Բաժանում է նաև այն պարբերությունները, որտեղ «Ներածություն», «Եզրակացություն» կամ «Գլուխ X» գրված են նույն տողում տեքստի հետ
+    function splitInlineHeadings(text) {
+      let result = text;
+
+      // 1. Ներածություն / Եզրակացություն / Ամփոփում / Վերջաբան տողի սկզբում՝ կից տեքստով
+      result = result.replace(
+        /(^|\n)\s*(Ներածություն|Նախաբան|Եզրակացություն|Եզրակացություններ|Ամփոփում|Վերջաբան)\s*([\.\:\-–—])\s+([^\n]{25,})/gi,
+        '$1$2\n\n$4'
+      );
+
+      // 2. «Գլուխ 1. Վերնագիր. Հիմնական տեքստ...» կամ «Գլուխ 1՝ Վերնագիր։ Հիմնական տեքստ...»
+      result = result.replace(
+        /(^|\n)\s*((?:Գլուխ|Ենթագլուխ|Բաժին|Մաս)\s+\d+(?:\.\d+)?(?:\s*[\.\:\-–—՝]\s*[^\n\.։\?\!]{2,85})?)\s*[\.։]\s+([^\n]{30,})/gi,
+        '$1$2\n\n$3'
+      );
+
+      return result;
+    }
+
     // Ստուգում է՝ արդյոք պարբերությունը ներքին գլուխ է, ներածություն, թե եզրակացություն
     function isSectionHeadingParagraph(line) {
       const t = line.trim();
-      if (!t || t.length > 130) return false;
+      if (!t) return false;
 
-      // Առանձին տողով գրված Ներածություն, Եզրակացություն, Ամփոփում կամ Գլուխ X
-      if (/^(ներածություն|նախաբան|եզրակացություն|եզրակացություններ|ամփոփում|վերջաբան)\s*[\.\:]?$/i.test(t)) {
+      // Ձեռքով նշված ենթավերնագիր (## Վերնագիր)
+      if (/^#{1,3}\s+.+/.test(t)) {
         return true;
       }
 
-      if (/^(գլուխ|ենթագլուխ|բաժին|մաս)\s+(\d+|[IVXLCDM]+)(\s*[\.\:\-–—]\s*.*)?$/i.test(t)) {
+      if (t.length > 150) return false;
+
+      // Առանձին տողով գրված Ներածություն, Եզրակացություն, Ամփոփում կամ Վերջաբան
+      if (/^(ներածություն|նախաբան|եզրակացություն|եզրակացություններ|ամփոփում|վերջաբան)\s*[\.\:\-–—]?$/i.test(t)) {
         return true;
       }
 
-      // Թվակիր ենթավերնագրեր (օրինակ՝ «1. Պատմական ակնարկ» կամ «2.1 Տնտեսությունը»), որոնք չեն ավարտվում սովորական նախադասության կետով
-      if (/^\d+(\.\d+)*[\.\)]\s+[^\.\!\?]+$/.test(t) && t.length < 95) {
+      // Գլուխ / Ենթագլուխ / Բաժին / Մաս + թիվ (կամ հռոմեական թիվ)
+      if (/^(գլուխ|ենթագլուխ|բաժին|մաս)\s+(\d+|[IVXLCDM]+)(\s*[\.\:\-–—՝]\s*.*)?$/i.test(t)) {
+        return true;
+      }
+
+      // Թվակիր ենթավերնագրեր (օրինակ՝ «1. Պատմական ակնարկ» կամ «2.1 Տնտեսությունը»)
+      if (/^\d+(\.\d+)*[\.\)]\s+[^\.\!\?։]+$/.test(t) && t.length < 105) {
         return true;
       }
 
@@ -1039,14 +1099,17 @@
     }
 
     function renderFormattedParagraphs(rawContent) {
-      const normalized = convertChapterRomanNumbers(rawContent || '');
+      const converted = convertChapterRomanNumbers(rawContent || '');
+      const normalized = splitInlineHeadings(converted);
+
       return normalized
         .split(/\n+/)
         .map(p => p.trim())
         .filter(Boolean)
         .map(p => {
           if (isSectionHeadingParagraph(p)) {
-            return `<h4 class="section-subheading">${formatTextWithActiveLinks(p)}</h4>`;
+            const cleanHeadingText = p.replace(/^#{1,3}\s+/, '').trim();
+            return `<h4 class="section-subheading">${formatTextWithActiveLinks(cleanHeadingText)}</h4>`;
           }
           return `<p>${formatTextWithActiveLinks(p)}</p>`;
         })
@@ -1147,7 +1210,7 @@
               <div class="flex items-baseline gap-2 min-w-0">
                 ${reorderControls}
                 <span class="text-xs sm:text-sm font-extrabold theme-accent shrink-0">Գլուխ ${idx + 1}.</span>
-                <a href="#chapter-${ch.id}" class="text-sm sm:text-base font-semibold theme-heading-ink group-hover:opacity-80 transition truncate">
+                <a href="#chapter-${ch.id}" class="text-sm sm:text-base font-bold theme-heading-ink group-hover:opacity-80 transition truncate">
                   ${escapeHTML(cleanTitle)}${studentLabel}
                 </a>
               </div>
@@ -1186,7 +1249,6 @@
           </div>
         ` : '';
 
-        // Սովորողի և գրախոսի տվյալների բլոկ
         const hasAuthorMeta = (ch.student && ch.student.trim()) || (ch.reviewer && ch.reviewer.trim());
         const authorMetaHTML = hasAuthorMeta ? `
           <div class="mt-3.5 flex flex-wrap items-center justify-center sm:justify-start gap-x-5 gap-y-1.5 text-xs sm:text-sm font-ui theme-muted">
@@ -1343,8 +1405,54 @@
     }
 
     // =========================================================================
-    // 6. ԳԼՈՒԽՆԵՐԻ ԵՎ ՆԱԽԱԲԱՆԻ ԱՎԵԼԱՑՈՒՄ, ԽՄԲԱԳՐՈՒՄ, ՋՆՋՈՒՄ ԵՎ ՎԵՐԱԴԱՍԱՎՈՐՈՒՄ
+    // 6. ԳԼՈՒԽՆԵՐԻ ԵՎ ՆԱԽԱԲԱՆԻ ԱՎԵԼԱՑՈՒՄ, ԽՄԲԱԳՐՈՒՄ, ՋՆՋՈՒՄ ԵՎ ՁԵՌՔՈՎ ԵՆԹԱԳԼԽԻ ՍՏԵՂԾՈՒՄ
     // =========================================================================
+    function markSelectedLineAsSubheading() {
+      const textarea = document.getElementById('chapter-content-input');
+      if (!textarea) return;
+
+      const text = textarea.value;
+      const start = textarea.selectionStart;
+      const end = textarea.selectionEnd;
+
+      const lineStart = text.lastIndexOf('\n', start - 1) + 1;
+      let lineEnd = text.indexOf('\n', end);
+      if (lineEnd === -1) lineEnd = text.length;
+
+      const selectedLinesBlock = text.slice(lineStart, lineEnd);
+      const transformed = selectedLinesBlock
+        .split('\n')
+        .map(line => {
+          const trimmed = line.trim();
+          if (!trimmed) return line;
+          if (/^#{1,3}\s+/.test(trimmed)) {
+            return trimmed.replace(/^#{1,3}\s+/, '');
+          }
+          return `## ${convertChapterRomanNumbers(trimmed)}`;
+        })
+        .join('\n');
+
+      textarea.value = text.slice(0, lineStart) + transformed + text.slice(lineEnd);
+      textarea.focus();
+      textarea.setSelectionRange(lineStart, lineStart + transformed.length);
+      showToast('Տողը նշվեց որպես առանձին մեծ ու մուգ ենթագլուխ։', 'info');
+    }
+
+    function insertNewSubheadingTemplate() {
+      const textarea = document.getElementById('chapter-content-input');
+      if (!textarea) return;
+
+      const pos = textarea.selectionStart;
+      const text = textarea.value;
+      const prefix = pos > 0 && text[pos - 1] !== '\n' ? '\n\n' : (pos > 0 ? '\n' : '');
+      const template = `${prefix}## Գլուխ 1. Վերնագիր\n\n`;
+
+      textarea.value = text.slice(0, pos) + template + text.slice(pos);
+      textarea.focus();
+      const selectStart = pos + prefix.length + 3;
+      textarea.setSelectionRange(selectStart, selectStart + 'Գլուխ 1. Վերնագիր'.length);
+    }
+
     function openPrefaceModal() {
       const modal = document.getElementById('preface-modal');
       const input = document.getElementById('preface-content-input');
@@ -1392,11 +1500,11 @@
         if (!ch) return;
         modalTitle.textContent = 'Խմբագրել գլուխը';
         idInput.value = ch.id;
-        titleInput.value = ch.title;
+        titleInput.value = convertChapterRomanNumbers(ch.title);
         regionInput.value = ch.region || '';
         studentInput.value = ch.student || '';
         reviewerInput.value = ch.reviewer || '';
-        contentInput.value = ch.content;
+        contentInput.value = convertChapterRomanNumbers(ch.content);
         sourcesInput.value = ch.sources || '';
       } else {
         modalTitle.textContent = 'Ավելացնել նոր գլուխ';
@@ -1609,6 +1717,8 @@
     window.logoutAuthor = logoutAuthor;
     window.exportBookHTML = exportBookHTML;
     window.syncToFirebase = syncToFirebase;
+    window.markSelectedLineAsSubheading = markSelectedLineAsSubheading;
+    window.insertNewSubheadingTemplate = insertNewSubheadingTemplate;
 
     // Մեկնարկ
     window.addEventListener('DOMContentLoaded', () => {
